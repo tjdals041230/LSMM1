@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바통 홈페이지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 구인 사이트처럼 검색 헤더 + 필터 + 공고 카드 목록이 중심. 연회색 바탕 위 흰 카드, 시급과 버튼에만 주황. 단일 라이트 테마. */
+:root{
+  color-scheme: light;
+  --bg:#F4F5F7;
+  --card:#FFFFFF;
+  --ink:#17171B;
+  --sub:#4B4B55;
+  --muted:#8B8B96;
+  --line:#E6E7EB;
+  --accent:#F2541B;
+  --accent-dark:#D8461A;
+  --accent-soft:#FFF0E8;
+  --blue:#2F5BEA;
+  --blue-soft:#EAF0FE;
+  --ok:#11845B;
+  --ok-soft:#E6F5EE;
+  --warn:#C0261C;
+  --font:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.25;text-wrap:balance}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+
+/* 헤더 */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.top{display:flex;align-items:center;gap:22px;height:68px}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.05em;text-decoration:none;display:flex;align-items:center;gap:8px;color:var(--ink);flex:none}
+.logo i{display:inline-block;width:24px;height:9px;border-radius:5px;background:var(--accent);transform:rotate(-28deg)}
+.search{flex:1;max-width:460px;display:flex;align-items:center;gap:8px;border:2px solid var(--accent);border-radius:999px;padding:0 6px 0 18px;height:44px}
+.search input{flex:1;border:0;outline:0;background:transparent;font-size:15px;min-width:0}
+.search button{border:0;background:var(--accent);color:#fff;border-radius:999px;height:32px;padding:0 16px;font-weight:700;font-size:14px}
+.top nav{display:flex;gap:4px;margin-left:auto;font-size:14.5px}
+.top nav a{text-decoration:none;color:var(--sub);padding:8px 10px;border-radius:8px}
+.top nav a:hover{background:var(--bg);color:var(--ink)}
+.login{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;flex:none}
+.tabs{display:flex;gap:6px;height:48px;align-items:flex-end}
+.tabs a{text-decoration:none;font-weight:700;font-size:15px;color:var(--muted);padding:0 4px 12px;margin-right:18px;border-bottom:3px solid transparent}
+.tabs a.on{color:var(--ink);border-color:var(--ink)}
+
+/* 첫 화면 */
+.hero{padding:32px 0 8px}
+.hero .grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px}
+.banner{background:var(--ink);color:#fff;border-radius:20px;padding:30px 30px 26px;display:flex;flex-direction:column;justify-content:space-between;min-height:220px;position:relative;overflow:hidden}
+.banner h1{font-size:clamp(26px,2.8vw,34px)}
+.banner h1 em{font-style:normal;color:#FF8A5B}
+.banner p{color:#BDBDC8;font-size:14.5px;margin-top:10px}
+.banner .pill{position:absolute;right:-30px;bottom:-26px;width:190px;height:58px;border-radius:30px;background:var(--accent);transform:rotate(-28deg);opacity:.9}
+.tile{background:#fff;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:8px;text-decoration:none;border:1px solid var(--line);transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--ink);transform:translateY(-2px)}
+.tile .who{font-size:13px;font-weight:800}
+.tile.part .who{color:var(--accent)}
+.tile.boss .who{color:var(--blue)}
+.tile h2{font-size:22px}
+.tile p{color:var(--sub);font-size:14px}
+.tile .go{margin-top:auto;font-weight:700;font-size:14.5px}
+.notice{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--sub)}
+.notice b{color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:99px;background:var(--ok);flex:none}
+
+/* 공고 목록 */
+.board{padding:34px 0 20px}
+.board-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.board-head h2{font-size:24px}
+.board-head h2 span{color:var(--accent)}
+.board-head p{color:var(--muted);font-size:13.5px;margin-top:4px}
+.filters{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:10px;margin-bottom:14px}
+.frow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.frow .k{width:44px;font-size:13px;font-weight:700;color:var(--muted);flex:none}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--sub)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.sort{margin-left:auto;display:flex;gap:2px}
+.sort button{border:0;background:none;font-size:13.5px;color:var(--muted);padding:4px 8px}
+.sort button[aria-pressed=true]{color:var(--ink);font-weight:800}
+.jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.job{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:start;transition:border-color .15s,box-shadow .15s}
+.job:hover{border-color:#CFCFD6;box-shadow:0 6px 20px rgba(23,23,27,.06)}
+.job.done{background:var(--ok-soft);border-color:#BFE3D2}
+.logo-sq{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;letter-spacing:-.04em}
+.job .shop{font-size:13px;color:var(--muted)}
+.job h3{font-size:16.5px;margin:2px 0 6px}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--bg);color:var(--sub)}
+.tag.own{background:var(--accent-soft);color:var(--accent-dark)}
+.tag.brand{background:var(--blue-soft);color:var(--blue)}
+.tag.hot{background:#FDECEC;color:var(--warn)}
+.tag.night{background:#F1ECFD;color:#6A3FD1}
+.job .right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;height:100%}
+.wage{font-size:12.5px;color:var(--muted)}
+.wage b{display:block;font-size:19px;color:var(--ink);font-weight:900;letter-spacing:-.03em}
+.wage b em{font-style:normal;color:var(--accent)}
+.take{margin-top:auto;border:0;background:var(--accent);color:#fff;border-radius:10px;padding:8px 16px;font-weight:700;font-size:13.5px}
+.take:hover{background:var(--accent-dark)}
+.take[disabled]{background:var(--ok);cursor:default}
+.empty{grid-column:1/-1;background:#fff;border:1px dashed #CFCFD6;border-radius:18px;padding:40px;text-align:center;color:var(--muted)}
+.sample{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+/* 사장님 */
+section{padding:56px 0}
+.sec-title{margin-bottom:22px}
+.sec-title h2{font-size:26px}
+.sec-title p{color:var(--sub);margin-top:6px}
+.owner{display:grid;grid-template-columns:1fr 440px;gap:20px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:f}
+.flow li{counter-increment:f;display:grid;grid-template-columns:34px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.flow li:last-child{border-bottom:0}
+.flow li::before{content:counter(f);width:30px;height:30px;border-radius:99px;background:var(--blue-soft);color:var(--blue);font-weight:900;display:grid;place-items:center;font-size:14px}
+.flow b{display:block;font-size:16px}
+.flow span{color:var(--sub);font-size:14px}
+.layers{display:grid;gap:8px;margin-top:6px}
+.layer{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;text-align:left;background:#fff;width:100%}
+.layer .box{width:18px;height:18px;border-radius:5px;border:2px solid #C7C7CF;display:grid;place-items:center;flex:none;font-size:12px;color:#fff;font-weight:900}
+.layer[aria-pressed=true] .box{background:var(--ink);border-color:var(--ink)}
+.layer.lock{cursor:default;opacity:.75}
+.layer small{margin-left:auto;color:var(--muted);font-weight:600}
+.lbl{font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 8px}
+.lbl:first-child{margin-top:0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:14px}
+.seg button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+.wage-in{display:flex;align-items:center;gap:8px}
+.wage-in input{width:120px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;text-align:right;font-weight:800}
+.err{color:var(--warn);font-size:13px;font-weight:600;margin-top:6px}
+.sum{margin:18px 0 16px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:4px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;color:var(--sub)}
+.sum div b{color:var(--ink)}
+.sum .big{font-size:15px;color:var(--ink);font-weight:700;align-items:baseline}
+.sum .big b{font-size:22px;font-weight:900}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:14px 20px;font-weight:700;font-size:15px;background:var(--ink);color:#fff;text-decoration:none}
+.btn.accent{background:var(--accent)}
+.btn.block{width:100%}
+.btn.soft{background:var(--bg);color:var(--ink)}
+.btn[disabled]{opacity:.3;cursor:default}
+.pool{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pool li{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:10px 12px}
+.pool li.win{background:var(--ok-soft)}
+.av{width:36px;height:36px;border-radius:99px;display:grid;place-items:center;color:#fff;font-weight:800}
+.pool small{display:block;color:var(--muted);font-size:12.5px}
+.st{font-size:13px;font-weight:700;color:var(--muted)}
+.st.yes{color:var(--ok)}
+.st.no{color:#B9B9C2;font-weight:500}
+.doc{background:var(--bg);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:14px}
+.doc h4{font-size:15px;margin-bottom:6px;display:flex;justify-content:space-between}
+.doc h4 span{color:var(--ok);font-size:12px}
+.doc div{display:flex;justify-content:space-between;padding:3px 0}
+.doc div span{color:var(--muted)}
+.demo{background:#FFF5D6;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:12px;color:#6B5200}
+.okmark{width:52px;height:52px;border-radius:99px;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:24px;margin:6px auto 12px}
+.center{text-align:center}
+
+/* 요금 */
+.price{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.pbig{grid-column:span 1;background:var(--ink);color:#fff;border-radius:20px;padding:28px}
+.pbig .k{color:#BDBDC8;font-size:14px;font-weight:600}
+.pbig .v{font-size:48px;font-weight:900;letter-spacing:-.05em;line-height:1.1;margin:8px 0}
+.pbig .v small{font-size:18px;color:#BDBDC8}
+.pbig p{color:#BDBDC8;font-size:14px}
+.pitem{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.pitem h3{font-size:17px;margin-bottom:6px}
+.pitem p{color:var(--sub);font-size:14px}
+.calc label{display:flex;justify-content:space-between;font-size:14px;margin-top:8px}
+.calc input{width:100%;accent-color:var(--accent);margin:10px 0}
+.calc .out{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+.calc .out b{font-size:24px;font-weight:900}
+
+/* 안심 */
+.safe{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.safe div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.safe b{display:block;font-size:16px;margin-bottom:4px}
+.safe span{color:var(--sub);font-size:14px}
+
+/* 앱 배너 */
+.appban{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px 38px;display:grid;grid-template-columns:1fr 300px;gap:30px;align-items:center;overflow:hidden}
+.appban h2{font-size:26px}
+.appban p{color:var(--sub);margin-top:8px}
+.appban ul{list-style:none;margin:18px 0 0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.appban li{background:var(--bg);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600}
+.phone{background:var(--ink);border-radius:30px;padding:16px;display:grid;gap:8px}
+.push{background:#fff;border-radius:14px;padding:12px 14px;font-size:13.5px}
+.push small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.push .row{display:flex;gap:6px;margin-top:8px}
+.push .row span{flex:1;text-align:center;border-radius:8px;padding:6px;font-weight:700;font-size:12.5px;background:var(--bg)}
+.push .row span.go{background:var(--accent);color:#fff}
+
+/* 질문 */
+.faq{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 26px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{list-style:none;cursor:pointer;padding:18px 34px 18px 0;font-weight:700;font-size:15.5px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";color:var(--accent);font-weight:900;margin-right:10px}
+.faq summary::after{content:"";position:absolute;right:6px;top:24px;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg)}
+.faq details[open] summary::after{transform:rotate(-135deg);top:28px}
+.faq details p{padding:0 34px 18px 24px;color:var(--sub);font-size:14.5px}
+
+footer{background:#fff;border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color:var(--muted);margin-top:30px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* 수락 창 */
+.overlay{position:fixed;inset:0;background:rgba(23,23,27,.5);z-index:50;display:none;align-items:center;justify-content:center;padding:14px}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:22px;width:min(440px,100%);padding:24px;max-height:calc(100% - 8px);overflow:auto}
+.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.x{border:0;background:var(--bg);border-radius:99px;width:34px;height:34px;font-size:17px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;font-size:14px;opacity:0;transition:opacity .25s,transform .25s;z-index:60;max-width:calc(100% - 24px)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:1000px){
+  .top nav{display:none}
+  .hero .grid{grid-template-columns:1fr 1fr}
+  .banner{grid-column:1/-1}
+  .owner,.appban{grid-template-columns:1fr}
+  .price,.safe{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  .wrap{padding:0 16px}
+  header{position:static}
+  .top{flex-wrap:wrap;height:auto;padding:12px 0;gap:10px}
+  .search{order:3;max-width:none;flex-basis:100%}
+  .login{margin-left:auto}
+  .hero .grid,.jobs,.price,.safe{grid-template-columns:1fr}
+  .sort{margin-left:0}
+  .job{grid-template-columns:44px 1fr;}
+  .logo-sq{width:44px;height:44px;font-size:15px}
+  .job .right{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;text-align:left}
+  .take{margin-top:0}
+  .appban{padding:26px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile,.job,.toast{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="#top"><i aria-hidden="true"></i>바통</a>
+      <form class="search" id="searchForm" role="search">
+        <input id="q" type="search" placeholder="가게, 브랜드, 동네로 대타 찾기" aria-label="대타 검색">
+        <button type="submit">검색</button>
+      </form>
+      <nav aria-label="주요 메뉴"><a href="#board">대타 찾기</a><a href="#owner">대타 요청</a><a href="#price">요금</a><a href="#faq">고객센터</a></nav>
+      <button class="login" type="button" id="loginBtn">로그인</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <a href="#board" id="tabPart" class="on">알바생</a>
+      <a href="#owner" id="tabBoss">사장님</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div class="grid">
+      <div class="banner">
+        <div>
+          <h1>근무 펑크,<br><em>해 본 사람</em>에게 넘기세요</h1>
+          <p>일해 봤던 가게와 근처 같은 브랜드 매장의 대타만 모아 보여 드려요.</p>
+        </div>
+        <span class="pill" aria-hidden="true"></span>
+      </div>
+      <a class="tile part" href="#board"><span class="who">알바생</span><h2>대타로 일하기</h2><p>내 대타 풀에 올라온 근무 중 원하는 날만 골라 수락하세요. 무료예요.</p><span class="go">공고 보기 →</span></a>
+      <a class="tile boss" href="#owner"><span class="who">사장님</span><h2>대타 구하기</h2><p>빈 근무를 올리면 일해 본 사람에게 알림이 가요. 대타가 근무를 마쳤을 때만 3,000원.</p><span class="go">대타 요청하기 →</span></a>
+    </div>
+    <div class="notice"><span class="dot" aria-hidden="true"></span><span><b>모르는 가게의 공고는 보이지 않아요.</b> 내가 일했던 가게, 같은 브랜드 근처 매장, 경력을 인증한 업종의 공고만 떠요.</span></div>
+  </div>
+</div>
+
+<div class="board" id="board">
+  <div class="wrap">
+    <div class="board-head">
+      <div><h2>내 대타 풀에 올라온 근무 <span class="num" id="count"></span></h2><p>예시 공고입니다 · 역삼동 기준</p></div>
+      <div class="sort" role="group" aria-label="정렬">
+        <button type="button" data-sort="time" aria-pressed="true">빠른 근무순</button>
+        <button type="button" data-sort="wage" aria-pressed="false">시급 높은순</button>
+        <button type="button" data-sort="dist" aria-pressed="false">가까운순</button>
+      </div>
+    </div>
+    <div class="filters">
+      <div class="frow" role="group" aria-label="날짜"><span class="k">날짜</span><span id="fDay"></span></div>
+      <div class="frow" role="group" aria-label="업종"><span class="k">업종</span><span id="fCat"></span></div>
+    </div>
+    <div class="jobs num" id="jobs"></div>
+    <p class="sample">시급은 모두 2026년 최저시급 10,320원 이상이에요. 5인 이상 사업장의 밤 10시 이후 근무는 야간수당(1.5배)을 넣어 계산했어요.</p>
+  </div>
+</div>
+
+<section id="owner">
+  <div class="wrap">
+    <div class="sec-title"><h2>사장님, 빈 근무를 올려 보세요</h2><p>단톡방에 "대타 되시는 분" 올리지 않아도 돼요.</p></div>
+    <div class="owner">
+      <div class="panel">
+        <ol class="flow">
+          <li><div><b>빈 근무 올리기</b><span>사장님이 올리거나, 빠져야 하는 알바생이 요청하면 사장님이 승인해요.</span></div></li>
+          <li><div><b>대타 풀에 동시에 알림</b><span>가장 먼저 수락한 한 명으로 바로 확정돼요. 작은 가게는 풀을 4단계까지 넓힐 수 있어요.</span></div></li>
+          <li><div><b>1일 근로계약서 자동 작성</b><span>두 사람이 모두 서명해야 근무를 시작할 수 있어요.</span></div></li>
+          <li><div><b>근무 2시간 전 출근 확인</b><span>응답이 없으면 다시 요청해요. 노쇼가 세 번이면 풀에서 빠져요.</span></div></li>
+          <li><div><b>임금은 직접, 요금은 월말에</b><span>대타 임금은 사장님이 대타에게 직접 이체하고, 바통 요금은 월말에 모아서 청구해요.</span></div></li>
+        </ol>
+      </div>
+      <div class="panel" aria-label="대타 요청 체험">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="font-size:17px">대타 요청 올리기</h3><span class="muted" style="font-size:12.5px">체험 · 카페 바통 역삼점</span></div>
+        <div id="ownerBody" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="price" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-title"><h2>요금</h2><p>알바생은 무료, 사장님은 대타가 근무를 마친 건만 내요.</p></div>
+    <div class="price num">
+      <div class="pbig"><span class="k">사장님 · 대타 1건</span><div class="v">3,000<small>원</small></div><p>대타를 못 구하거나 노쇼면 0원이에요. 대타 임금에서 떼지 않아요.</p></div>
+      <div class="pitem"><h3>월말에 한 번 청구</h3><p>한 달 동안 근무를 마친 건수만큼 모아서 말일에 청구하고, 계좌이체로 내요.</p><p style="margin-top:10px">대타 임금은 사장님이 대타에게 근무 당일 직접 계좌이체해요.</p></div>
+      <div class="pitem calc"><h3>이번 달 청구액</h3><label for="cnt">대타 건수 <b id="cntOut"></b></label><input type="range" id="cnt" min="0" max="12" value="4"><div class="out"><span>바통 요금</span><b id="bill"></b></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-title"><h2>안심하고 쓰는 이유</h2></div>
+    <div class="safe">
+      <div><b>모르는 사람은 오지 않아요</b><span>전·현 직원, 직원이 초대한 지인, 같은 브랜드 근처 매장, 경력을 인증한 업종 순서로만 요청이 가요.</span></div>
+      <div><b>계약서 없는 근무는 없어요</b><span>하루 대타도 근로계약서가 필요해서, 수락하는 순간 1일 계약서를 만들어요.</span></div>
+      <div><b>최저시급 아래로는 못 올려요</b><span>2026년 최저시급 10,320원보다 낮으면 요청이 올라가지 않아요.</span></div>
+      <div><b>본인 인증한 만 18세 이상</b><span>미성년자는 보호자 동의서 같은 서류가 따로 필요해서 지금은 받지 않아요.</span></div>
+      <div><b>동의한 사람만 풀에</b><span>전 직원이라도 본인이 동의해야 대타 풀에 들어가요.</span></div>
+      <div><b>휴게·야간수당 계산</b><span>4시간 이상이면 휴게시간을, 5인 이상 사업장의 밤 10시 이후 근무는 야간수당을 넣어 계산해요.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="app" style="padding-top:0">
+  <div class="wrap">
+    <div class="appban">
+      <div>
+        <h2>대타는 몇 분 안에 정해져요<br>알림이 오는 바통 앱으로</h2>
+        <p>요청이 오면 바로 알림, 수락 한 번이면 계약서까지 끝나요.</p>
+        <ul><li>대타 요청 알림</li><li>1일 계약서 서명</li><li>출근 확인</li><li>임금 내역 보관</li></ul>
+      </div>
+      <div class="phone num" aria-hidden="true">
+        <div class="push"><small>바통 · 지금</small><b>카페 바통 역삼점 대타 요청</b><br>오늘 19:00~22:00 · 시급 10,800원<div class="row"><span>못 해요</span><span class="go">수락</span></div></div>
+        <div class="push"><small>바통 · 2시간 전</small><b>출근 확인해 주세요</b><br>모닝베이글 삼성점 · 내일 07:00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-title"><h2>자주 묻는 질문</h2></div>
+    <div class="faq">
+      <details open><summary>알바생도 돈을 내나요?</summary><p>아니요. 공고 보기, 수락, 빠질 날 올리기 모두 무료예요. 요금은 대타가 근무를 마쳤을 때 사장님만 3,000원을 내요.</p></details>
+      <details><summary>왜 모든 가게 공고가 보이지 않나요?</summary><p>바통은 해 본 사람끼리 대타를 주고받는 곳이라, 내가 일했던 가게, 같은 브랜드 근처 매장, 경력을 인증한 업종의 공고만 보여요. 경력을 인증하면 볼 수 있는 공고가 늘어나요.</p></details>
+      <details><summary>하루 대타도 근로계약서를 쓰나요?</summary><p>네. 하루만 일해도 근로계약서가 필요해요. 수락하면 근무일, 시간, 업무, 시급, 지급 방법이 채워진 1일 계약서가 만들어지고, 두 사람이 앱에서 서명해요.</p></details>
+      <details><summary>임금은 누가, 언제 주나요?</summary><p>사장님이 근무 당일 대타 계좌로 직접 이체해요. 바통은 임금을 대신 받거나 보내지 않고, 이체 기록만 두 사람 앱에 남겨요.</p></details>
+      <details><summary>수락하고 못 가게 되면요?</summary><p>근무 2시간 전 출근 확인 때 "못 가요"를 누르면 다른 사람에게 다시 요청이 가요. 연락 없이 안 나오면 노쇼로 기록되고, 세 번이면 풀에서 빠져요.</p></details>
+      <details><summary>대타 풀에는 어떻게 들어가나요?</summary><p>일했던 가게의 사장님이 초대하거나, 직원의 초대를 받거나, 업종 경력을 인증하면 들어가요. 본인 인증을 마친 만 18세 이상만 가능해요.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span><b style="color:var(--ink)">바통</b> · 해 본 사람에게 넘기는 알바 대타</span><span>고객센터 · 바통 앱 1:1 채팅</span></div></footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-top"><h3 id="mTitle" style="font-size:18px">대타 수락</h3><button class="x" type="button" id="mClose" aria-label="닫기">×</button></div>
+    <div id="mBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var won=function(n){return Math.round(n).toLocaleString('ko-KR')+'원';};
+  var MIN=10320,FEE=3000;
+  var DOW='일월화수목금토';
+  function dateOf(o){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+o);return d;}
+  function label(o){var d=dateOf(o);return (o===0?'오늘':o===1?'내일':DOW[d.getDay()]+'요일')+' '+(d.getMonth()+1)+'/'+d.getDate();}
+  function isWeekend(o){var g=dateOf(o).getDay();return g===0||g===6;}
+
+  /* 예시 공고 */
+  var JOBS=[
+    {id:1,shop:'카페 바통',br:'역삼점',cat:'카페',col:'#F2541B',ab:'바통',o:0,s:'19:00',e:'22:00',h:3,w:10800,dist:8,walk:'걸어서 8분',type:'own',job:'마감 · 음료 제조, 마감 청소'},
+    {id:2,shop:'카페 바통',br:'선릉점',cat:'카페',col:'#F2541B',ab:'바통',o:1,s:'10:00',e:'13:00',h:3,w:10500,dist:12,walk:'걸어서 12분',type:'brand',job:'오픈 · 오픈 준비, 음료 제조'},
+    {id:3,shop:'모닝베이글',br:'삼성점',cat:'베이커리',col:'#C8892B',ab:'모닝',o:1,s:'07:00',e:'10:00',h:3,w:11000,dist:15,walk:'버스 15분',type:'career',job:'오픈 · 진열, 계산'},
+    {id:4,shop:'한끼분식',br:'역삼점',cat:'음식점',col:'#2E9E6B',ab:'한끼',o:2,s:'11:00',e:'14:00',h:3,w:11500,dist:6,walk:'걸어서 6분',type:'own',job:'점심 · 홀 서빙, 포장'},
+    {id:5,shop:'카페 바통',br:'강남역점',cat:'카페',col:'#F2541B',ab:'바통',o:3,s:'18:00',e:'21:00',h:3,w:10800,dist:18,walk:'버스 10분',type:'brand',job:'저녁 · 음료 제조'},
+    {id:6,shop:'온동네 편의점',br:'역삼2호점',cat:'편의점',col:'#2F5BEA',ab:'온동',o:4,s:'22:00',e:'01:00',h:3,w:11000,dist:5,walk:'걸어서 5분',type:'career',night:true,job:'야간 · 계산, 진열'},
+    {id:7,shop:'카페 바통',br:'역삼점',cat:'카페',col:'#F2541B',ab:'바통',o:5,s:'13:00',e:'16:00',h:3,w:10800,dist:8,walk:'걸어서 8분',type:'own',job:'미들 · 음료 제조, 계산'},
+    {id:8,shop:'모닝베이글',br:'역삼점',cat:'베이커리',col:'#C8892B',ab:'모닝',o:6,s:'15:00',e:'18:00',h:3,w:10700,dist:9,walk:'걸어서 9분',type:'career',job:'오후 · 진열, 포장'}
+  ];
+  function pay(j){return j.night?Math.round(j.w*1.5*j.h):j.w*j.h;}
+  var TYPE={own:['own','전에 일한 가게'],brand:['brand','같은 브랜드'],career:['','경력 인증 업종']};
+  var DAYS=[['all','전체'],['today','오늘'],['tomorrow','내일'],['weekend','주말']];
+  var CATS=['전체','카페','베이커리','음식점','편의점'];
+  var st={day:'all',cat:'전체',sort:'time',q:'',taken:{}};
+
+  function chips(){
+    $('fDay').innerHTML=DAYS.map(function(d){return '<button type="button" class="chip" data-day="'+d[0]+'" aria-pressed="'+(st.day===d[0])+'">'+d[1]+'</button> ';}).join('');
+    $('fCat').innerHTML=CATS.map(function(c){return '<button type="button" class="chip" data-cat="'+c+'" aria-pressed="'+(st.cat===c)+'">'+c+'</button> ';}).join('');
+  }
+  function list(){
+    var q=st.q.trim();
+    var L=JOBS.filter(function(j){
+      if(st.day==='today'&&j.o!==0)return false;
+      if(st.day==='tomorrow'&&j.o!==1)return false;
+      if(st.day==='weekend'&&!isWeekend(j.o))return false;
+      if(st.cat!=='전체'&&j.cat!==st.cat)return false;
+      if(q&&(j.shop+' '+j.br+' '+j.cat+' 역삼 삼성 선릉 강남').indexOf(q)<0)return false;
+      return true;
+    });
+    L.sort(function(a,b){
+      if(st.sort==='wage')return pay(b)/b.h-pay(a)/a.h;
+      if(st.sort==='dist')return a.dist-b.dist;
+      return a.o-b.o||a.s.localeCompare(b.s);
+    });
+    $('count').textContent=L.length+'건';
+    $('jobs').innerHTML=L.length?L.map(function(j){
+      var t=TYPE[j.type],done=st.taken[j.id];
+      var tags='<span class="tag '+t[0]+'">'+t[1]+'</span>'+(j.o===0?'<span class="tag hot">오늘 근무</span>':'')+(j.night?'<span class="tag night">야간수당 포함</span>':'');
+      return '<article class="job'+(done?' done':'')+'"><span class="logo-sq" style="background:'+j.col+'" aria-hidden="true">'+j.ab+'</span>'+
+        '<div><div class="shop">'+j.shop+' '+j.br+' · '+j.walk+'</div><h3>'+label(j.o)+' '+j.s+'~'+j.e+'</h3><div class="tags">'+tags+'</div></div>'+
+        '<div class="right"><div class="wage">시급 '+won(j.w)+'<b><em>'+won(pay(j))+'</em></b></div>'+
+        '<button type="button" class="take" data-take="'+j.id+'"'+(done?' disabled':'')+'>'+(done?'확정됨':'수락하기')+'</button></div></article>';
+    }).join(''):'<div class="empty">조건에 맞는 대타 공고가 없어요. 필터를 바꿔 보세요.</div>';
+  }
+  function setSort(s){st.sort=s;Array.prototype.forEach.call(document.querySelectorAll('[data-sort]'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-sort')===s));});list();}
+
+  document.querySelector('.filters').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.hasAttribute('data-day'))st.day=b.getAttribute('data-day');
+    if(b.hasAttribute('data-cat'))st.cat=b.getAttribute('data-cat');
+    chips();list();
+  });
+  document.querySelector('.sort').addEventListener('click',function(e){var b=e.target.closest('[data-sort]');if(b)setSort(b.getAttribute('data-sort'));});
+  $('searchForm').addEventListener('submit',function(e){e.preventDefault();st.q=$('q').value;st.day='all';st.cat='전체';chips();list();$('board').scrollIntoView();});
+  $('q').addEventListener('input',function(){st.q=this.value;list();});
+
+  /* 수락 창 */
+  var cur=null,opener=null;
+  function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},3200);}
+  function openTake(id,btn){
+    cur=JOBS.filter(function(j){return j.id===id;})[0];opener=btn;
+    var j=cur;
+    $('mBody').innerHTML='<div class="doc num"><h4>1일 근로계약서 <span>자동 작성</span></h4>'+
+      '<div><span>사업장</span><b>'+j.shop+' '+j.br+'</b></div><div><span>근무</span><b>'+label(j.o)+' '+j.s+'~'+j.e+'</b></div><div><span>업무</span><b>'+j.job+'</b></div>'+
+      '<div><span>시급</span><b>'+won(j.w)+(j.night?' (야간 1.5배)':'')+'</b></div><div><span>예상 임금</span><b>'+won(pay(j))+'</b></div><div><span>지급</span><b>근무 당일 계좌이체</b></div></div>'+
+      '<p class="muted" style="font-size:13.5px;margin-bottom:14px">서명하면 바로 확정되고, 근무 2시간 전에 출근 확인 알림이 가요.</p>'+
+      '<button type="button" class="btn accent block" id="sign">서명하고 수락하기</button>';
+    $('overlay').classList.add('open');$('mClose').focus();
+  }
+  function closeTake(){$('overlay').classList.remove('open');if(opener)opener.focus();}
+  $('jobs').addEventListener('click',function(e){var b=e.target.closest('[data-take]');if(b&&!b.disabled)openTake(+b.getAttribute('data-take'),b);});
+  $('mBody').addEventListener('click',function(e){
+    if(e.target.id!=='sign')return;
+    st.taken[cur.id]=true;closeTake();list();
+    toast(cur.shop+' '+cur.br+' 대타가 확정됐어요. (체험)');
+  });
+  $('mClose').addEventListener('click',closeTake);
+  $('overlay').addEventListener('click',function(e){if(e.target===this)closeTake();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('overlay').classList.contains('open'))closeTake();});
+  $('loginBtn').addEventListener('click',function(){toast('로그인은 바통 앱에서 할 수 있어요.');});
+
+  /* 탭 표시 */
+  function syncTabs(){var y=$('owner').getBoundingClientRect().top;var boss=y<window.innerHeight*0.5&&$('price').getBoundingClientRect().top>0;$('tabBoss').classList.toggle('on',boss);$('tabPart').classList.toggle('on',!boss);}
+  window.addEventListener('scroll',syncTabs,{passive:true});
+
+  /* 사장님 요청 체험 */
+  var LAYERS=[{n:'우리 가게 전·현 직원',c:6,on:true,lock:true},{n:'직원이 초대한 지인',c:4,on:true},{n:'근처 같은 브랜드 매장',c:18,on:true},{n:'근처 같은 업종 경력자',c:25,on:false}];
+  var SH=[{id:'a',t:'오픈 10:00~13:00'},{id:'b',t:'마감 19:00~22:00'}];
+  var os,timer;
+  function oreset(){clearTimeout(timer);os={step:0,day:0,sh:'b',wage:10800,won:false};odraw();}
+  function reach(){return LAYERS.reduce(function(a,l){return a+(l.on?l.c:0);},0);}
+  function owage(){return 3*os.wage;}
+  function odraw(){
+    var h='',low=os.wage<MIN;
+    if(os.step===0){
+      h='<div class="lbl">날짜</div><div class="seg">'+[0,1,2].map(function(o){return '<button type="button" data-oday="'+o+'" aria-pressed="'+(os.day===o)+'">'+label(o)+'</button>';}).join('')+'</div>'+
+        '<div class="lbl">시간</div><div class="seg">'+SH.map(function(s){return '<button type="button" data-osh="'+s.id+'" aria-pressed="'+(os.sh===s.id)+'">'+s.t+'</button>';}).join('')+'</div>'+
+        '<div class="lbl"><label for="owage">시급</label></div><div class="wage-in num"><input id="owage" type="number" inputmode="numeric" step="10" value="'+os.wage+'"><span class="muted" style="font-size:13px">최저 '+won(MIN)+'</span></div>'+
+        (low?'<p class="err">최저시급보다 낮아서 올릴 수 없어요</p>':'')+
+        '<div class="lbl">요청 보낼 범위</div><div class="layers">'+LAYERS.map(function(l,i){return '<button type="button" class="layer'+(l.lock?' lock':'')+'" data-layer="'+i+'" aria-pressed="'+l.on+'"><span class="box" aria-hidden="true">'+(l.on?'✓':'')+'</span>'+l.n+'<small class="num">'+l.c+'명</small></button>';}).join('')+'</div>'+
+        '<div class="sum num"><div><span>요청 받는 사람</span><b>'+reach()+'명</b></div><div class="big"><span>대타 임금 (3시간)</span><b>'+won(owage())+'</b></div><div><span>바통 요금 (근무를 마치면)</span><b>'+won(FEE)+'</b></div></div>'+
+        '<button type="button" class="btn accent block" id="opost"'+(low?' disabled':'')+'>대타 요청 올리기</button>';
+    }else if(os.step===1){
+      var P=[{n:'지윤',c:'#F2541B',d:'전 마감조 · 대타 12회'},{n:'민호',c:'#2F5BEA',d:'주말 직원 · 대타 5회'},{n:'하준',c:'#7E57C2',d:'선릉점 직원'}];
+      h='<ul class="pool">'+P.map(function(p,i){var v=os.won?(i===0?'yes':'no'):'';return '<li class="'+(v==='yes'?'win':'')+'"><span class="av" style="background:'+p.c+'" aria-hidden="true">'+p.n[0]+'</span><span><b>'+p.n+'</b><small>'+p.d+'</small></span><span class="st '+v+'">'+(v==='yes'?'수락':v==='no'?'마감':'알림 감')+'</span></li>';}).join('')+'</ul>'+
+        (os.won?'<button type="button" class="btn block" style="margin-top:14px" data-ogo="2">계약서 확인하기</button>':'<p class="muted center" style="font-size:13.5px;margin-top:12px">'+reach()+'명에게 알림을 보냈어요. 먼저 수락한 한 명으로 정해져요.</p>');
+    }else if(os.step===2){
+      var s=SH.filter(function(x){return x.id===os.sh;})[0];
+      h='<div class="doc num"><h4>1일 근로계약서 <span>자동 작성</span></h4><div><span>근로자</span><b>지윤</b></div><div><span>근무</span><b>'+label(os.day)+' '+s.t.split(' ')[1]+'</b></div><div><span>시급</span><b>'+won(os.wage)+'</b></div><div><span>지급</span><b>근무 당일 계좌이체</b></div></div>'+
+        '<button type="button" class="btn block" data-ogo="3">두 사람 서명 완료 · 근무 마치기</button>';
+    }else if(os.step===3){
+      h='<div class="sum num" style="margin-top:0;padding-top:0;border-top:0"><div class="big"><span>지윤 님 임금</span><b>'+won(owage())+'</b></div><div><span>받는 계좌 (예시)</span><b>가상은행 000-0000-0000</b></div><div><span>바통 요금</span><b>'+won(FEE)+' · 월말 청구</b></div></div>'+
+        '<div class="demo">체험 화면이에요. 실제로 송금하지 마세요.</div><button type="button" class="btn block" data-ogo="4">지윤 님에게 임금 이체했어요</button>';
+    }else{
+      h='<div class="center num"><div class="okmark" aria-hidden="true">✓</div><h3 style="font-size:18px">대타 완료</h3><p class="muted" style="font-size:14px;margin:6px 0 16px">계약서와 임금 '+won(owage())+' 이체 기록이 저장됐어요.<br>바통 요금 3,000원은 월말에 청구돼요.</p><button type="button" class="btn soft" id="oagain">처음부터 다시</button></div>';
+    }
+    $('ownerBody').innerHTML=h;
+  }
+  $('ownerBody').addEventListener('click',function(e){
+    var t=e.target.closest('button');if(!t||t.disabled)return;
+    if(t.hasAttribute('data-oday')){os.day=+t.getAttribute('data-oday');odraw();return;}
+    if(t.hasAttribute('data-osh')){os.sh=t.getAttribute('data-osh');odraw();return;}
+    if(t.hasAttribute('data-layer')){var l=LAYERS[+t.getAttribute('data-layer')];if(!l.lock){l.on=!l.on;odraw();var b=document.querySelector('[data-layer="'+LAYERS.indexOf(l)+'"]');if(b)b.focus();}return;}
+    if(t.id==='opost'){os.step=1;os.won=false;odraw();timer=setTimeout(function(){os.won=true;odraw();},1500);return;}
+    if(t.hasAttribute('data-ogo')){os.step=+t.getAttribute('data-ogo');odraw();return;}
+    if(t.id==='oagain')oreset();
+  });
+  $('ownerBody').addEventListener('change',function(e){if(e.target.id==='owage'){var v=parseInt(e.target.value,10);os.wage=isNaN(v)?0:v;odraw();var w=$('owage');if(w)w.focus();}});
+
+  /* 요금 계산 */
+  function bill(){var n=+$('cnt').value;$('cntOut').textContent=n+'건';$('bill').textContent=won(n*FEE);}
+  $('cnt').addEventListener('input',bill);
+
+  chips();list();oreset();bill();
+})();
+</script>
+</body>
+</html>
