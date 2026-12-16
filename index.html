@@ -1,544 +1,217 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>바통 홈페이지</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>바통 · 해 본 사람에게 넘기는 알바 대타</title>
+<meta name="claude:search" content="바통은 알바 근무에 구멍이 났을 때 그 가게에서 일해 본 사람에게 대타를 넘기는 서비스의 체험용 홈페이지입니다. 사장님과 알바생 안내, 대타 공고 목록과 상세, 요금 계산기, 캐릭터 소개, 두더지 게임 안내, 결제 체험 페이지가 있습니다. 주황색 포인트의 반응형 다중 페이지 사이트로 알바 대타 매칭 앱 소개 사이트와 비슷합니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap">
 <style>
-/* 레이아웃: 구인 사이트처럼 검색 헤더 + 필터 + 공고 카드 목록이 중심. 연회색 바탕 위 흰 카드, 시급과 버튼에만 주황. 단일 라이트 테마. */
-:root{
-  color-scheme: light;
-  --bg:#F4F5F7;
-  --card:#FFFFFF;
-  --ink:#17171B;
-  --sub:#4B4B55;
-  --muted:#8B8B96;
-  --line:#E6E7EB;
-  --accent:#F2541B;
-  --accent-dark:#D8461A;
-  --accent-soft:#FFF0E8;
-  --blue:#2F5BEA;
-  --blue-soft:#EAF0FE;
-  --ok:#11845B;
-  --ok-soft:#E6F5EE;
-  --warn:#C0261C;
-  --font:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-}
+:root{--o:#F2541B;--od:#C73E12;--os:#FFE3D4;--ink:#1F1B2E;--sub:#4B4658;--mut:#6F6A7D;--bg:#FFF8F2;--line:#EFE2D8;--ok:#11845B;--r:20px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4,p{margin:0}
-h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.25;text-wrap:balance}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;font-family:'Gothic A1','Noto Sans KR','Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;-webkit-text-size-adjust:100%}
 a{color:inherit}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-.num{font-variant-numeric:tabular-nums}
-.muted{color:var(--muted)}
-
-/* 헤더 */
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
-.top{display:flex;align-items:center;gap:22px;height:68px}
-.logo{font-weight:900;font-size:24px;letter-spacing:-.05em;text-decoration:none;display:flex;align-items:center;gap:8px;color:var(--ink);flex:none}
-.logo i{display:inline-block;width:24px;height:9px;border-radius:5px;background:var(--accent);transform:rotate(-28deg)}
-.search{flex:1;max-width:460px;display:flex;align-items:center;gap:8px;border:2px solid var(--accent);border-radius:999px;padding:0 6px 0 18px;height:44px}
-.search input{flex:1;border:0;outline:0;background:transparent;font-size:15px;min-width:0}
-.search button{border:0;background:var(--accent);color:#fff;border-radius:999px;height:32px;padding:0 16px;font-weight:700;font-size:14px}
-.top nav{display:flex;gap:4px;margin-left:auto;font-size:14.5px}
-.top nav a{text-decoration:none;color:var(--sub);padding:8px 10px;border-radius:8px}
-.top nav a:hover{background:var(--bg);color:var(--ink)}
-.login{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;flex:none}
-.tabs{display:flex;gap:6px;height:48px;align-items:flex-end}
-.tabs a{text-decoration:none;font-weight:700;font-size:15px;color:var(--muted);padding:0 4px 12px;margin-right:18px;border-bottom:3px solid transparent}
-.tabs a.on{color:var(--ink);border-color:var(--ink)}
-
-/* 첫 화면 */
-.hero{padding:32px 0 8px}
-.hero .grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px}
-.banner{background:var(--ink);color:#fff;border-radius:20px;padding:30px 30px 26px;display:flex;flex-direction:column;justify-content:space-between;min-height:220px;position:relative;overflow:hidden}
-.banner h1{font-size:clamp(26px,2.8vw,34px)}
-.banner h1 em{font-style:normal;color:#FF8A5B}
-.banner p{color:#BDBDC8;font-size:14.5px;margin-top:10px}
-.banner .pill{position:absolute;right:-30px;bottom:-26px;width:190px;height:58px;border-radius:30px;background:var(--accent);transform:rotate(-28deg);opacity:.9}
-.tile{background:#fff;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:8px;text-decoration:none;border:1px solid var(--line);transition:border-color .15s,transform .15s}
-.tile:hover{border-color:var(--ink);transform:translateY(-2px)}
-.tile .who{font-size:13px;font-weight:800}
-.tile.part .who{color:var(--accent)}
-.tile.boss .who{color:var(--blue)}
-.tile h2{font-size:22px}
-.tile p{color:var(--sub);font-size:14px}
-.tile .go{margin-top:auto;font-weight:700;font-size:14.5px}
-.notice{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--sub)}
-.notice b{color:var(--ink)}
-.dot{width:8px;height:8px;border-radius:99px;background:var(--ok);flex:none}
-
-/* 공고 목록 */
-.board{padding:34px 0 20px}
-.board-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-.board-head h2{font-size:24px}
-.board-head h2 span{color:var(--accent)}
-.board-head p{color:var(--muted);font-size:13.5px;margin-top:4px}
-.filters{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:10px;margin-bottom:14px}
-.frow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.frow .k{width:44px;font-size:13px;font-weight:700;color:var(--muted);flex:none}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--sub)}
-.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
-.sort{margin-left:auto;display:flex;gap:2px}
-.sort button{border:0;background:none;font-size:13.5px;color:var(--muted);padding:4px 8px}
-.sort button[aria-pressed=true]{color:var(--ink);font-weight:800}
-.jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.job{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:start;transition:border-color .15s,box-shadow .15s}
-.job:hover{border-color:#CFCFD6;box-shadow:0 6px 20px rgba(23,23,27,.06)}
-.job.done{background:var(--ok-soft);border-color:#BFE3D2}
-.logo-sq{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;letter-spacing:-.04em}
-.job .shop{font-size:13px;color:var(--muted)}
-.job h3{font-size:16.5px;margin:2px 0 6px}
-.tags{display:flex;gap:5px;flex-wrap:wrap}
-.tag{font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--bg);color:var(--sub)}
-.tag.own{background:var(--accent-soft);color:var(--accent-dark)}
-.tag.brand{background:var(--blue-soft);color:var(--blue)}
-.tag.hot{background:#FDECEC;color:var(--warn)}
-.tag.night{background:#F1ECFD;color:#6A3FD1}
-.job .right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;height:100%}
-.wage{font-size:12.5px;color:var(--muted)}
-.wage b{display:block;font-size:19px;color:var(--ink);font-weight:900;letter-spacing:-.03em}
-.wage b em{font-style:normal;color:var(--accent)}
-.take{margin-top:auto;border:0;background:var(--accent);color:#fff;border-radius:10px;padding:8px 16px;font-weight:700;font-size:13.5px}
-.take:hover{background:var(--accent-dark)}
-.take[disabled]{background:var(--ok);cursor:default}
-.empty{grid-column:1/-1;background:#fff;border:1px dashed #CFCFD6;border-radius:18px;padding:40px;text-align:center;color:var(--muted)}
-.sample{font-size:12.5px;color:var(--muted);margin-top:12px}
-
-/* 사장님 */
-section{padding:56px 0}
-.sec-title{margin-bottom:22px}
-.sec-title h2{font-size:26px}
-.sec-title p{color:var(--sub);margin-top:6px}
-.owner{display:grid;grid-template-columns:1fr 440px;gap:20px;align-items:start}
-.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
-.flow{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:f}
-.flow li{counter-increment:f;display:grid;grid-template-columns:34px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-.flow li:last-child{border-bottom:0}
-.flow li::before{content:counter(f);width:30px;height:30px;border-radius:99px;background:var(--blue-soft);color:var(--blue);font-weight:900;display:grid;place-items:center;font-size:14px}
-.flow b{display:block;font-size:16px}
-.flow span{color:var(--sub);font-size:14px}
-.layers{display:grid;gap:8px;margin-top:6px}
-.layer{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;text-align:left;background:#fff;width:100%}
-.layer .box{width:18px;height:18px;border-radius:5px;border:2px solid #C7C7CF;display:grid;place-items:center;flex:none;font-size:12px;color:#fff;font-weight:900}
-.layer[aria-pressed=true] .box{background:var(--ink);border-color:var(--ink)}
-.layer.lock{cursor:default;opacity:.75}
-.layer small{margin-left:auto;color:var(--muted);font-weight:600}
-.lbl{font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 8px}
-.lbl:first-child{margin-top:0}
-.seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:14px}
-.seg button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
-.wage-in{display:flex;align-items:center;gap:8px}
-.wage-in input{width:120px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;text-align:right;font-weight:800}
-.err{color:var(--warn);font-size:13px;font-weight:600;margin-top:6px}
-.sum{margin:18px 0 16px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:4px;font-size:14px}
-.sum div{display:flex;justify-content:space-between;color:var(--sub)}
-.sum div b{color:var(--ink)}
-.sum .big{font-size:15px;color:var(--ink);font-weight:700;align-items:baseline}
-.sum .big b{font-size:22px;font-weight:900}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:14px 20px;font-weight:700;font-size:15px;background:var(--ink);color:#fff;text-decoration:none}
-.btn.accent{background:var(--accent)}
-.btn.block{width:100%}
-.btn.soft{background:var(--bg);color:var(--ink)}
-.btn[disabled]{opacity:.3;cursor:default}
-.pool{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.pool li{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:10px 12px}
-.pool li.win{background:var(--ok-soft)}
-.av{width:36px;height:36px;border-radius:99px;display:grid;place-items:center;color:#fff;font-weight:800}
-.pool small{display:block;color:var(--muted);font-size:12.5px}
-.st{font-size:13px;font-weight:700;color:var(--muted)}
-.st.yes{color:var(--ok)}
-.st.no{color:#B9B9C2;font-weight:500}
-.doc{background:var(--bg);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:14px}
-.doc h4{font-size:15px;margin-bottom:6px;display:flex;justify-content:space-between}
-.doc h4 span{color:var(--ok);font-size:12px}
-.doc div{display:flex;justify-content:space-between;padding:3px 0}
-.doc div span{color:var(--muted)}
-.demo{background:#FFF5D6;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:12px;color:#6B5200}
-.okmark{width:52px;height:52px;border-radius:99px;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:24px;margin:6px auto 12px}
-.center{text-align:center}
-
-/* 요금 */
-.price{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-.pbig{grid-column:span 1;background:var(--ink);color:#fff;border-radius:20px;padding:28px}
-.pbig .k{color:#BDBDC8;font-size:14px;font-weight:600}
-.pbig .v{font-size:48px;font-weight:900;letter-spacing:-.05em;line-height:1.1;margin:8px 0}
-.pbig .v small{font-size:18px;color:#BDBDC8}
-.pbig p{color:#BDBDC8;font-size:14px}
-.pitem{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
-.pitem h3{font-size:17px;margin-bottom:6px}
-.pitem p{color:var(--sub);font-size:14px}
-.calc label{display:flex;justify-content:space-between;font-size:14px;margin-top:8px}
-.calc input{width:100%;accent-color:var(--accent);margin:10px 0}
-.calc .out{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
-.calc .out b{font-size:24px;font-weight:900}
-
-/* 안심 */
-.safe{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.safe div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
-.safe b{display:block;font-size:16px;margin-bottom:4px}
-.safe span{color:var(--sub);font-size:14px}
-
-/* 앱 배너 */
-.appban{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px 38px;display:grid;grid-template-columns:1fr 300px;gap:30px;align-items:center;overflow:hidden}
-.appban h2{font-size:26px}
-.appban p{color:var(--sub);margin-top:8px}
-.appban ul{list-style:none;margin:18px 0 0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
-.appban li{background:var(--bg);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600}
-.phone{background:var(--ink);border-radius:30px;padding:16px;display:grid;gap:8px}
-.push{background:#fff;border-radius:14px;padding:12px 14px;font-size:13.5px}
-.push small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
-.push .row{display:flex;gap:6px;margin-top:8px}
-.push .row span{flex:1;text-align:center;border-radius:8px;padding:6px;font-weight:700;font-size:12.5px;background:var(--bg)}
-.push .row span.go{background:var(--accent);color:#fff}
-
-/* 질문 */
-.faq{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 26px}
-.faq details{border-bottom:1px solid var(--line)}
-.faq details:last-child{border-bottom:0}
-.faq summary{list-style:none;cursor:pointer;padding:18px 34px 18px 0;font-weight:700;font-size:15.5px;position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::before{content:"Q";color:var(--accent);font-weight:900;margin-right:10px}
-.faq summary::after{content:"";position:absolute;right:6px;top:24px;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg)}
-.faq details[open] summary::after{transform:rotate(-135deg);top:28px}
-.faq details p{padding:0 34px 18px 24px;color:var(--sub);font-size:14.5px}
-
-footer{background:#fff;border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color:var(--muted);margin-top:30px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-/* 수락 창 */
-.overlay{position:fixed;inset:0;background:rgba(23,23,27,.5);z-index:50;display:none;align-items:center;justify-content:center;padding:14px}
-.overlay.open{display:flex}
-.modal{background:#fff;border-radius:22px;width:min(440px,100%);padding:24px;max-height:calc(100% - 8px);overflow:auto}
-.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.x{border:0;background:var(--bg);border-radius:99px;width:34px;height:34px;font-size:17px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;font-size:14px;opacity:0;transition:opacity .25s,transform .25s;z-index:60;max-width:calc(100% - 24px)}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-@media (max-width:1000px){
-  .top nav{display:none}
-  .hero .grid{grid-template-columns:1fr 1fr}
-  .banner{grid-column:1/-1}
-  .owner,.appban{grid-template-columns:1fr}
-  .price,.safe{grid-template-columns:1fr 1fr}
-}
-@media (max-width:700px){
-  .wrap{padding:0 16px}
-  header{position:static}
-  .top{flex-wrap:wrap;height:auto;padding:12px 0;gap:10px}
-  .search{order:3;max-width:none;flex-basis:100%}
-  .login{margin-left:auto}
-  .hero .grid,.jobs,.price,.safe{grid-template-columns:1fr}
-  .sort{margin-left:0}
-  .job{grid-template-columns:44px 1fr;}
-  .logo-sq{width:44px;height:44px;font-size:15px}
-  .job .right{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;text-align:left}
-  .take{margin-top:0}
-  .appban{padding:26px}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile,.job,.toast{transition:none}}
-</style>
-</head>
+img,svg,video{max-width:100%}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:26px;color:var(--o);text-decoration:none;letter-spacing:-.04em;white-space:nowrap}
+.logo svg{width:34px;height:auto}
+main svg{width:160px;height:auto;display:block;margin:0 auto}
+.job .top svg{width:84px;margin:0}
+main div[style*='max-width:320px'] svg{width:100%}
+nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap;color:var(--sub)}
+nav a:hover{background:var(--os)}
+nav a.on{background:var(--o);color:#fff}
+.pay-btn{background:var(--ink);color:#fff;text-decoration:none;font-weight:800;padding:10px 18px;border-radius:999px;white-space:nowrap;font-size:16px}
+.pay-btn.on{background:var(--od)}
+@media(max-width:860px){.bar{flex-wrap:wrap;gap:6px 10px;padding:8px 14px}.logo{order:1;flex:1}.pay-btn{order:2}nav{order:3;flex:0 0 100%;margin:0 -6px}html{scroll-padding-top:120px}}
+main{max-width:1160px;margin:0 auto;padding:28px 20px 60px;min-height:70vh}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.15;letter-spacing:-.04em;margin:0 0 16px;font-weight:900}
+h2{font-size:clamp(26px,4vw,40px);line-height:1.25;letter-spacing:-.03em;margin:0 0 14px;font-weight:900}
+h3{font-size:clamp(19px,2.4vw,24px);margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
+p{margin:0 0 12px}
+.lead{font-size:clamp(18px,2.4vw,22px);color:var(--sub)}
+.eyebrow{color:var(--od);font-weight:800;font-size:15px;letter-spacing:.04em;margin-bottom:8px}
+section.blk{margin:56px 0}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:20px 0}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-block;text-decoration:none;font-weight:800;padding:14px 24px;border-radius:999px;font-size:17px;border:2px solid var(--o);background:var(--o);color:#fff;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:var(--od)}
+.btn.dark{background:var(--ink);border-color:var(--ink)}
+.btn:hover{filter:brightness(1.06)}
+.btn:focus-visible,nav a:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #2F5BEA;outline-offset:2px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card.soft{background:var(--os);border-color:var(--os)}
+.card.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card.dark p,.card.dark li{color:#E7E1F3}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.grid.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.big{font-size:clamp(40px,6vw,64px);font-weight:900;color:var(--od);line-height:1.05;letter-spacing:-.04em}
+.tag{display:inline-block;background:var(--os);color:var(--od);font-weight:800;font-size:14px;padding:3px 12px;border-radius:999px;margin-right:6px}
+.muted{color:var(--mut);font-size:15px}
+.src{color:var(--mut);font-size:14px;margin-top:12px}
+video{width:100%;border-radius:var(--r);background:#000;display:block}
+.step{display:flex;gap:14px;align-items:flex-start}
+.num{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--o);color:#fff;font-weight:900;font-size:22px;display:grid;place-items:center}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;font-size:16px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+.tablewrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--line)}
+.crumb{font-size:15px;margin-bottom:14px}
+.crumb a{color:var(--od);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;font-family:inherit;font-size:15px;color:var(--sub)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.job{display:flex;flex-direction:column;gap:6px;text-decoration:none}
+.job .top{display:flex;gap:14px;align-items:center}
+.job .top svg{flex:0 0 84px;width:84px;height:auto}
+.pay-row span{flex:0 0 auto;white-space:nowrap}
+.pay-row b{text-align:right}
+.pay-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+label{font-weight:800;display:block;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-size:17px;font-family:inherit;background:#fff;color:var(--ink)}
+.radio{display:flex;gap:10px;align-items:center;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;cursor:pointer;font-weight:700}
+.radio input{width:20px;height:20px;margin:0;accent-color:var(--o)}
+.radio.on{border-color:var(--o);background:var(--os)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:800;cursor:pointer;font-size:18px}
+details p{margin:10px 0 0;color:var(--sub)}
+.banner{background:#FFF1B8;border:2px solid #E6B800;border-radius:14px;padding:12px 16px;font-weight:700;margin-bottom:18px;color:#5A4500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#E7E1F3;padding:36px 20px}
+.fin{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr auto;gap:28px;align-items:start}
+@media(max-width:860px){.fin{grid-template-columns:1fr}}
+footer a{color:#fff;display:block;padding:4px 0;font-weight:700;text-decoration:none}
+.qrbox{background:#fff;padding:10px;border-radius:14px;width:176px}
+.qrbox svg{display:block;width:156px;height:156px}
+.ok{color:var(--ok);font-weight:800}
+.receipt{max-width:560px;margin:0 auto}
+.stamp{font-size:64px;text-align:center}
+.mini{font-size:15px;color:var(--mut)}
+</style></head>
 <body>
-
-<header>
-  <div class="wrap">
-    <div class="top">
-      <a class="logo" href="#top"><i aria-hidden="true"></i>바통</a>
-      <form class="search" id="searchForm" role="search">
-        <input id="q" type="search" placeholder="가게, 브랜드, 동네로 대타 찾기" aria-label="대타 검색">
-        <button type="submit">검색</button>
-      </form>
-      <nav aria-label="주요 메뉴"><a href="#board">대타 찾기</a><a href="#owner">대타 요청</a><a href="#price">요금</a><a href="#faq">고객센터</a></nav>
-      <button class="login" type="button" id="loginBtn">로그인</button>
-    </div>
-    <div class="tabs" role="tablist">
-      <a href="#board" id="tabPart" class="on">알바생</a>
-      <a href="#owner" id="tabBoss">사장님</a>
-    </div>
-  </div>
-</header>
-
-<main id="top">
-<div class="hero">
-  <div class="wrap">
-    <div class="grid">
-      <div class="banner">
-        <div>
-          <h1>근무 펑크,<br><em>해 본 사람</em>에게 넘기세요</h1>
-          <p>일해 봤던 가게와 근처 같은 브랜드 매장의 대타만 모아 보여 드려요.</p>
-        </div>
-        <span class="pill" aria-hidden="true"></span>
-      </div>
-      <a class="tile part" href="#board"><span class="who">알바생</span><h2>대타로 일하기</h2><p>내 대타 풀에 올라온 근무 중 원하는 날만 골라 수락하세요. 무료예요.</p><span class="go">공고 보기 →</span></a>
-      <a class="tile boss" href="#owner"><span class="who">사장님</span><h2>대타 구하기</h2><p>빈 근무를 올리면 일해 본 사람에게 알림이 가요. 대타가 근무를 마쳤을 때만 3,000원.</p><span class="go">대타 요청하기 →</span></a>
-    </div>
-    <div class="notice"><span class="dot" aria-hidden="true"></span><span><b>모르는 가게의 공고는 보이지 않아요.</b> 내가 일했던 가게, 같은 브랜드 근처 매장, 경력을 인증한 업종의 공고만 떠요.</span></div>
-  </div>
-</div>
-
-<div class="board" id="board">
-  <div class="wrap">
-    <div class="board-head">
-      <div><h2>내 대타 풀에 올라온 근무 <span class="num" id="count"></span></h2><p>예시 공고입니다 · 역삼동 기준</p></div>
-      <div class="sort" role="group" aria-label="정렬">
-        <button type="button" data-sort="time" aria-pressed="true">빠른 근무순</button>
-        <button type="button" data-sort="wage" aria-pressed="false">시급 높은순</button>
-        <button type="button" data-sort="dist" aria-pressed="false">가까운순</button>
-      </div>
-    </div>
-    <div class="filters">
-      <div class="frow" role="group" aria-label="날짜"><span class="k">날짜</span><span id="fDay"></span></div>
-      <div class="frow" role="group" aria-label="업종"><span class="k">업종</span><span id="fCat"></span></div>
-    </div>
-    <div class="jobs num" id="jobs"></div>
-    <p class="sample">시급은 모두 2026년 최저시급 10,320원 이상이에요. 5인 이상 사업장의 밤 10시 이후 근무는 야간수당(1.5배)을 넣어 계산했어요.</p>
-  </div>
-</div>
-
-<section id="owner">
-  <div class="wrap">
-    <div class="sec-title"><h2>사장님, 빈 근무를 올려 보세요</h2><p>단톡방에 "대타 되시는 분" 올리지 않아도 돼요.</p></div>
-    <div class="owner">
-      <div class="panel">
-        <ol class="flow">
-          <li><div><b>빈 근무 올리기</b><span>사장님이 올리거나, 빠져야 하는 알바생이 요청하면 사장님이 승인해요.</span></div></li>
-          <li><div><b>대타 풀에 동시에 알림</b><span>가장 먼저 수락한 한 명으로 바로 확정돼요. 작은 가게는 풀을 4단계까지 넓힐 수 있어요.</span></div></li>
-          <li><div><b>1일 근로계약서 자동 작성</b><span>두 사람이 모두 서명해야 근무를 시작할 수 있어요.</span></div></li>
-          <li><div><b>근무 2시간 전 출근 확인</b><span>응답이 없으면 다시 요청해요. 노쇼가 세 번이면 풀에서 빠져요.</span></div></li>
-          <li><div><b>임금은 직접, 요금은 월말에</b><span>대타 임금은 사장님이 대타에게 직접 이체하고, 바통 요금은 월말에 모아서 청구해요.</span></div></li>
-        </ol>
-      </div>
-      <div class="panel" aria-label="대타 요청 체험">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="font-size:17px">대타 요청 올리기</h3><span class="muted" style="font-size:12.5px">체험 · 카페 바통 역삼점</span></div>
-        <div id="ownerBody" aria-live="polite"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="price" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-title"><h2>요금</h2><p>알바생은 무료, 사장님은 대타가 근무를 마친 건만 내요.</p></div>
-    <div class="price num">
-      <div class="pbig"><span class="k">사장님 · 대타 1건</span><div class="v">3,000<small>원</small></div><p>대타를 못 구하거나 노쇼면 0원이에요. 대타 임금에서 떼지 않아요.</p></div>
-      <div class="pitem"><h3>월말에 한 번 청구</h3><p>한 달 동안 근무를 마친 건수만큼 모아서 말일에 청구하고, 계좌이체로 내요.</p><p style="margin-top:10px">대타 임금은 사장님이 대타에게 근무 당일 직접 계좌이체해요.</p></div>
-      <div class="pitem calc"><h3>이번 달 청구액</h3><label for="cnt">대타 건수 <b id="cntOut"></b></label><input type="range" id="cnt" min="0" max="12" value="4"><div class="out"><span>바통 요금</span><b id="bill"></b></div></div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-title"><h2>안심하고 쓰는 이유</h2></div>
-    <div class="safe">
-      <div><b>모르는 사람은 오지 않아요</b><span>전·현 직원, 직원이 초대한 지인, 같은 브랜드 근처 매장, 경력을 인증한 업종 순서로만 요청이 가요.</span></div>
-      <div><b>계약서 없는 근무는 없어요</b><span>하루 대타도 근로계약서가 필요해서, 수락하는 순간 1일 계약서를 만들어요.</span></div>
-      <div><b>최저시급 아래로는 못 올려요</b><span>2026년 최저시급 10,320원보다 낮으면 요청이 올라가지 않아요.</span></div>
-      <div><b>본인 인증한 만 18세 이상</b><span>미성년자는 보호자 동의서 같은 서류가 따로 필요해서 지금은 받지 않아요.</span></div>
-      <div><b>동의한 사람만 풀에</b><span>전 직원이라도 본인이 동의해야 대타 풀에 들어가요.</span></div>
-      <div><b>휴게·야간수당 계산</b><span>4시간 이상이면 휴게시간을, 5인 이상 사업장의 밤 10시 이후 근무는 야간수당을 넣어 계산해요.</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="app" style="padding-top:0">
-  <div class="wrap">
-    <div class="appban">
-      <div>
-        <h2>대타는 몇 분 안에 정해져요<br>알림이 오는 바통 앱으로</h2>
-        <p>요청이 오면 바로 알림, 수락 한 번이면 계약서까지 끝나요.</p>
-        <ul><li>대타 요청 알림</li><li>1일 계약서 서명</li><li>출근 확인</li><li>임금 내역 보관</li></ul>
-      </div>
-      <div class="phone num" aria-hidden="true">
-        <div class="push"><small>바통 · 지금</small><b>카페 바통 역삼점 대타 요청</b><br>오늘 19:00~22:00 · 시급 10,800원<div class="row"><span>못 해요</span><span class="go">수락</span></div></div>
-        <div class="push"><small>바통 · 2시간 전</small><b>출근 확인해 주세요</b><br>모닝베이글 삼성점 · 내일 07:00</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="faq" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-title"><h2>자주 묻는 질문</h2></div>
-    <div class="faq">
-      <details open><summary>알바생도 돈을 내나요?</summary><p>아니요. 공고 보기, 수락, 빠질 날 올리기 모두 무료예요. 요금은 대타가 근무를 마쳤을 때 사장님만 3,000원을 내요.</p></details>
-      <details><summary>왜 모든 가게 공고가 보이지 않나요?</summary><p>바통은 해 본 사람끼리 대타를 주고받는 곳이라, 내가 일했던 가게, 같은 브랜드 근처 매장, 경력을 인증한 업종의 공고만 보여요. 경력을 인증하면 볼 수 있는 공고가 늘어나요.</p></details>
-      <details><summary>하루 대타도 근로계약서를 쓰나요?</summary><p>네. 하루만 일해도 근로계약서가 필요해요. 수락하면 근무일, 시간, 업무, 시급, 지급 방법이 채워진 1일 계약서가 만들어지고, 두 사람이 앱에서 서명해요.</p></details>
-      <details><summary>임금은 누가, 언제 주나요?</summary><p>사장님이 근무 당일 대타 계좌로 직접 이체해요. 바통은 임금을 대신 받거나 보내지 않고, 이체 기록만 두 사람 앱에 남겨요.</p></details>
-      <details><summary>수락하고 못 가게 되면요?</summary><p>근무 2시간 전 출근 확인 때 "못 가요"를 누르면 다른 사람에게 다시 요청이 가요. 연락 없이 안 나오면 노쇼로 기록되고, 세 번이면 풀에서 빠져요.</p></details>
-      <details><summary>대타 풀에는 어떻게 들어가나요?</summary><p>일했던 가게의 사장님이 초대하거나, 직원의 초대를 받거나, 업종 경력을 인증하면 들어가요. 본인 인증을 마친 만 18세 이상만 가능해요.</p></details>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer><div class="wrap"><span><b style="color:var(--ink)">바통</b> · 해 본 사람에게 넘기는 알바 대타</span><span>고객센터 · 바통 앱 1:1 채팅</span></div></footer>
-
-<div class="overlay" id="overlay">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <div class="modal-top"><h3 id="mTitle" style="font-size:18px">대타 수락</h3><button class="x" type="button" id="mClose" aria-label="닫기">×</button></div>
-    <div id="mBody"></div>
-  </div>
-</div>
-<div class="toast" id="toast" role="status"></div>
-
+<header><div class="bar">
+<a class="logo" href="#home" aria-label="바통 홈"><span id="logomark"></span>바통</a>
+<nav id="nav" aria-label="주 메뉴"></nav>
+<a class="pay-btn" id="paybtn" href="#pay">결제</a>
+</div></header>
+<main id="app" tabindex="-1"></main>
+<footer><div class="fin">
+<div><div class="logo" style="color:#fff;margin-bottom:10px">바통</div>
+<p>해 본 사람에게 넘기는 알바 대타 서비스. 이 홈페이지는 수업 과제로 만든 체험용이에요. 공고·결제는 모두 예시이며 실제 거래는 일어나지 않습니다.</p>
+<p class="mini" style="color:#B9B3C9">정식 운영 전에는 유료직업소개사업 등록 등 법적 절차가 필요해요.</p></div>
+<div><a href="#faq">자주 묻는 질문</a><a href="#law">법과 규정</a><a href="#world">바통 마을 세계관</a><a href="#contact">문의하기</a></div>
+<div><div class="qrbox"><svg role="img" aria-label="바통 홈페이지 QR 코드" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><rect width="37" height="37" fill="#FFFFFF"/><path d="M4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM13,4h1v1h-1zM17,4h1v1h-1zM21,4h1v1h-1zM22,4h1v1h-1zM23,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM27,4h1v1h-1zM28,4h1v1h-1zM29,4h1v1h-1zM30,4h1v1h-1zM31,4h1v1h-1zM32,4h1v1h-1zM4,5h1v1h-1zM10,5h1v1h-1zM14,5h1v1h-1zM15,5h1v1h-1zM17,5h1v1h-1zM18,5h1v1h-1zM19,5h1v1h-1zM20,5h1v1h-1zM22,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM32,5h1v1h-1zM4,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM13,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM19,6h1v1h-1zM23,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM28,6h1v1h-1zM29,6h1v1h-1zM30,6h1v1h-1zM32,6h1v1h-1zM4,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM12,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM19,7h1v1h-1zM20,7h1v1h-1zM21,7h1v1h-1zM26,7h1v1h-1zM28,7h1v1h-1zM29,7h1v1h-1zM30,7h1v1h-1zM32,7h1v1h-1zM4,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM13,8h1v1h-1zM16,8h1v1h-1zM17,8h1v1h-1zM23,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM32,8h1v1h-1zM4,9h1v1h-1zM10,9h1v1h-1zM12,9h1v1h-1zM14,9h1v1h-1zM16,9h1v1h-1zM17,9h1v1h-1zM18,9h1v1h-1zM19,9h1v1h-1zM20,9h1v1h-1zM26,9h1v1h-1zM32,9h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM14,10h1v1h-1zM16,10h1v1h-1zM18,10h1v1h-1zM20,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM26,10h1v1h-1zM27,10h1v1h-1zM28,10h1v1h-1zM29,10h1v1h-1zM30,10h1v1h-1zM31,10h1v1h-1zM32,10h1v1h-1zM12,11h1v1h-1zM17,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM22,11h1v1h-1zM23,11h1v1h-1zM24,11h1v1h-1zM4,12h1v1h-1zM6,12h1v1h-1zM7,12h1v1h-1zM8,12h1v1h-1zM9,12h1v1h-1zM10,12h1v1h-1zM13,12h1v1h-1zM14,12h1v1h-1zM15,12h1v1h-1zM16,12h1v1h-1zM18,12h1v1h-1zM21,12h1v1h-1zM23,12h1v1h-1zM26,12h1v1h-1zM27,12h1v1h-1zM28,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM4,13h1v1h-1zM15,13h1v1h-1zM19,13h1v1h-1zM20,13h1v1h-1zM21,13h1v1h-1zM22,13h1v1h-1zM23,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM27,13h1v1h-1zM28,13h1v1h-1zM32,13h1v1h-1zM4,14h1v1h-1zM6,14h1v1h-1zM10,14h1v1h-1zM12,14h1v1h-1zM14,14h1v1h-1zM16,14h1v1h-1zM19,14h1v1h-1zM20,14h1v1h-1zM22,14h1v1h-1zM26,14h1v1h-1zM27,14h1v1h-1zM28,14h1v1h-1zM4,15h1v1h-1zM6,15h1v1h-1zM7,15h1v1h-1zM9,15h1v1h-1zM12,15h1v1h-1zM13,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM16,15h1v1h-1zM18,15h1v1h-1zM19,15h1v1h-1zM20,15h1v1h-1zM22,15h1v1h-1zM25,15h1v1h-1zM28,15h1v1h-1zM29,15h1v1h-1zM31,15h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM10,16h1v1h-1zM13,16h1v1h-1zM15,16h1v1h-1zM21,16h1v1h-1zM24,16h1v1h-1zM29,16h1v1h-1zM30,16h1v1h-1zM6,17h1v1h-1zM8,17h1v1h-1zM13,17h1v1h-1zM15,17h1v1h-1zM17,17h1v1h-1zM18,17h1v1h-1zM19,17h1v1h-1zM20,17h1v1h-1zM23,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM28,17h1v1h-1zM32,17h1v1h-1zM4,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM12,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM18,18h1v1h-1zM19,18h1v1h-1zM20,18h1v1h-1zM24,18h1v1h-1zM25,18h1v1h-1zM28,18h1v1h-1zM29,18h1v1h-1zM30,18h1v1h-1zM5,19h1v1h-1zM6,19h1v1h-1zM8,19h1v1h-1zM9,19h1v1h-1zM16,19h1v1h-1zM17,19h1v1h-1zM23,19h1v1h-1zM26,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM31,19h1v1h-1zM6,20h1v1h-1zM9,20h1v1h-1zM10,20h1v1h-1zM11,20h1v1h-1zM13,20h1v1h-1zM15,20h1v1h-1zM16,20h1v1h-1zM18,20h1v1h-1zM19,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM24,20h1v1h-1zM25,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM4,21h1v1h-1zM5,21h1v1h-1zM6,21h1v1h-1zM8,21h1v1h-1zM9,21h1v1h-1zM11,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM15,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM22,21h1v1h-1zM23,21h1v1h-1zM26,21h1v1h-1zM27,21h1v1h-1zM28,21h1v1h-1zM30,21h1v1h-1zM32,21h1v1h-1zM4,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM9,22h1v1h-1zM10,22h1v1h-1zM11,22h1v1h-1zM13,22h1v1h-1zM16,22h1v1h-1zM19,22h1v1h-1zM21,22h1v1h-1zM22,22h1v1h-1zM25,22h1v1h-1zM30,22h1v1h-1zM4,23h1v1h-1zM6,23h1v1h-1zM7,23h1v1h-1zM8,23h1v1h-1zM9,23h1v1h-1zM18,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM22,23h1v1h-1zM23,23h1v1h-1zM25,23h1v1h-1zM31,23h1v1h-1zM4,24h1v1h-1zM6,24h1v1h-1zM7,24h1v1h-1zM9,24h1v1h-1zM10,24h1v1h-1zM13,24h1v1h-1zM15,24h1v1h-1zM16,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM30,24h1v1h-1zM31,24h1v1h-1zM32,24h1v1h-1zM12,25h1v1h-1zM13,25h1v1h-1zM16,25h1v1h-1zM17,25h1v1h-1zM18,25h1v1h-1zM19,25h1v1h-1zM20,25h1v1h-1zM21,25h1v1h-1zM22,25h1v1h-1zM23,25h1v1h-1zM24,25h1v1h-1zM28,25h1v1h-1zM29,25h1v1h-1zM30,25h1v1h-1zM31,25h1v1h-1zM32,25h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM7,26h1v1h-1zM8,26h1v1h-1zM9,26h1v1h-1zM10,26h1v1h-1zM13,26h1v1h-1zM14,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM20,26h1v1h-1zM21,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM28,26h1v1h-1zM29,26h1v1h-1zM30,26h1v1h-1zM4,27h1v1h-1zM10,27h1v1h-1zM12,27h1v1h-1zM14,27h1v1h-1zM16,27h1v1h-1zM17,27h1v1h-1zM20,27h1v1h-1zM22,27h1v1h-1zM24,27h1v1h-1zM28,27h1v1h-1zM4,28h1v1h-1zM6,28h1v1h-1zM7,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM12,28h1v1h-1zM15,28h1v1h-1zM16,28h1v1h-1zM18,28h1v1h-1zM21,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM27,28h1v1h-1zM28,28h1v1h-1zM30,28h1v1h-1zM4,29h1v1h-1zM6,29h1v1h-1zM7,29h1v1h-1zM8,29h1v1h-1zM10,29h1v1h-1zM12,29h1v1h-1zM13,29h1v1h-1zM17,29h1v1h-1zM21,29h1v1h-1zM22,29h1v1h-1zM23,29h1v1h-1zM25,29h1v1h-1zM29,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM4,30h1v1h-1zM6,30h1v1h-1zM7,30h1v1h-1zM8,30h1v1h-1zM10,30h1v1h-1zM12,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM16,30h1v1h-1zM18,30h1v1h-1zM19,30h1v1h-1zM20,30h1v1h-1zM22,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM28,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1zM31,30h1v1h-1zM4,31h1v1h-1zM10,31h1v1h-1zM14,31h1v1h-1zM15,31h1v1h-1zM17,31h1v1h-1zM18,31h1v1h-1zM20,31h1v1h-1zM23,31h1v1h-1zM24,31h1v1h-1zM28,31h1v1h-1zM29,31h1v1h-1zM31,31h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM7,32h1v1h-1zM8,32h1v1h-1zM9,32h1v1h-1zM10,32h1v1h-1zM12,32h1v1h-1zM15,32h1v1h-1zM18,32h1v1h-1zM21,32h1v1h-1zM25,32h1v1h-1zM27,32h1v1h-1zM28,32h1v1h-1zM29,32h1v1h-1zM30,32h1v1h-1z" fill="#17171B"/></svg></div><p class="mini" style="color:#B9B3C9;margin-top:8px;width:176px">휴대폰으로 QR을 찍으면 이 홈페이지가 열려요</p></div>
+</div></footer>
 <script>
-(function(){
-  var $=function(id){return document.getElementById(id);};
-  var won=function(n){return Math.round(n).toLocaleString('ko-KR')+'원';};
-  var MIN=10320,FEE=3000;
-  var DOW='일월화수목금토';
-  function dateOf(o){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+o);return d;}
-  function label(o){var d=dateOf(o);return (o===0?'오늘':o===1?'내일':DOW[d.getDay()]+'요일')+' '+(d.getMonth()+1)+'/'+d.getDate();}
-  function isWeekend(o){var g=dateOf(o).getDay();return g===0||g===6;}
-
-  /* 예시 공고 */
-  var JOBS=[
-    {id:1,shop:'카페 바통',br:'역삼점',cat:'카페',col:'#F2541B',ab:'바통',o:0,s:'19:00',e:'22:00',h:3,w:10800,dist:8,walk:'걸어서 8분',type:'own',job:'마감 · 음료 제조, 마감 청소'},
-    {id:2,shop:'카페 바통',br:'선릉점',cat:'카페',col:'#F2541B',ab:'바통',o:1,s:'10:00',e:'13:00',h:3,w:10500,dist:12,walk:'걸어서 12분',type:'brand',job:'오픈 · 오픈 준비, 음료 제조'},
-    {id:3,shop:'모닝베이글',br:'삼성점',cat:'베이커리',col:'#C8892B',ab:'모닝',o:1,s:'07:00',e:'10:00',h:3,w:11000,dist:15,walk:'버스 15분',type:'career',job:'오픈 · 진열, 계산'},
-    {id:4,shop:'한끼분식',br:'역삼점',cat:'음식점',col:'#2E9E6B',ab:'한끼',o:2,s:'11:00',e:'14:00',h:3,w:11500,dist:6,walk:'걸어서 6분',type:'own',job:'점심 · 홀 서빙, 포장'},
-    {id:5,shop:'카페 바통',br:'강남역점',cat:'카페',col:'#F2541B',ab:'바통',o:3,s:'18:00',e:'21:00',h:3,w:10800,dist:18,walk:'버스 10분',type:'brand',job:'저녁 · 음료 제조'},
-    {id:6,shop:'온동네 편의점',br:'역삼2호점',cat:'편의점',col:'#2F5BEA',ab:'온동',o:4,s:'22:00',e:'01:00',h:3,w:11000,dist:5,walk:'걸어서 5분',type:'career',night:true,job:'야간 · 계산, 진열'},
-    {id:7,shop:'카페 바통',br:'역삼점',cat:'카페',col:'#F2541B',ab:'바통',o:5,s:'13:00',e:'16:00',h:3,w:10800,dist:8,walk:'걸어서 8분',type:'own',job:'미들 · 음료 제조, 계산'},
-    {id:8,shop:'모닝베이글',br:'역삼점',cat:'베이커리',col:'#C8892B',ab:'모닝',o:6,s:'15:00',e:'18:00',h:3,w:10700,dist:9,walk:'걸어서 9분',type:'career',job:'오후 · 진열, 포장'}
-  ];
-  function pay(j){return j.night?Math.round(j.w*1.5*j.h):j.w*j.h;}
-  var TYPE={own:['own','전에 일한 가게'],brand:['brand','같은 브랜드'],career:['','경력 인증 업종']};
-  var DAYS=[['all','전체'],['today','오늘'],['tomorrow','내일'],['weekend','주말']];
-  var CATS=['전체','카페','베이커리','음식점','편의점'];
-  var st={day:'all',cat:'전체',sort:'time',q:'',taken:{}};
-
-  function chips(){
-    $('fDay').innerHTML=DAYS.map(function(d){return '<button type="button" class="chip" data-day="'+d[0]+'" aria-pressed="'+(st.day===d[0])+'">'+d[1]+'</button> ';}).join('');
-    $('fCat').innerHTML=CATS.map(function(c){return '<button type="button" class="chip" data-cat="'+c+'" aria-pressed="'+(st.cat===c)+'">'+c+'</button> ';}).join('');
-  }
-  function list(){
-    var q=st.q.trim();
-    var L=JOBS.filter(function(j){
-      if(st.day==='today'&&j.o!==0)return false;
-      if(st.day==='tomorrow'&&j.o!==1)return false;
-      if(st.day==='weekend'&&!isWeekend(j.o))return false;
-      if(st.cat!=='전체'&&j.cat!==st.cat)return false;
-      if(q&&(j.shop+' '+j.br+' '+j.cat+' 역삼 삼성 선릉 강남').indexOf(q)<0)return false;
-      return true;
-    });
-    L.sort(function(a,b){
-      if(st.sort==='wage')return pay(b)/b.h-pay(a)/a.h;
-      if(st.sort==='dist')return a.dist-b.dist;
-      return a.o-b.o||a.s.localeCompare(b.s);
-    });
-    $('count').textContent=L.length+'건';
-    $('jobs').innerHTML=L.length?L.map(function(j){
-      var t=TYPE[j.type],done=st.taken[j.id];
-      var tags='<span class="tag '+t[0]+'">'+t[1]+'</span>'+(j.o===0?'<span class="tag hot">오늘 근무</span>':'')+(j.night?'<span class="tag night">야간수당 포함</span>':'');
-      return '<article class="job'+(done?' done':'')+'"><span class="logo-sq" style="background:'+j.col+'" aria-hidden="true">'+j.ab+'</span>'+
-        '<div><div class="shop">'+j.shop+' '+j.br+' · '+j.walk+'</div><h3>'+label(j.o)+' '+j.s+'~'+j.e+'</h3><div class="tags">'+tags+'</div></div>'+
-        '<div class="right"><div class="wage">시급 '+won(j.w)+'<b><em>'+won(pay(j))+'</em></b></div>'+
-        '<button type="button" class="take" data-take="'+j.id+'"'+(done?' disabled':'')+'>'+(done?'확정됨':'수락하기')+'</button></div></article>';
-    }).join(''):'<div class="empty">조건에 맞는 대타 공고가 없어요. 필터를 바꿔 보세요.</div>';
-  }
-  function setSort(s){st.sort=s;Array.prototype.forEach.call(document.querySelectorAll('[data-sort]'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-sort')===s));});list();}
-
-  document.querySelector('.filters').addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b)return;
-    if(b.hasAttribute('data-day'))st.day=b.getAttribute('data-day');
-    if(b.hasAttribute('data-cat'))st.cat=b.getAttribute('data-cat');
-    chips();list();
-  });
-  document.querySelector('.sort').addEventListener('click',function(e){var b=e.target.closest('[data-sort]');if(b)setSort(b.getAttribute('data-sort'));});
-  $('searchForm').addEventListener('submit',function(e){e.preventDefault();st.q=$('q').value;st.day='all';st.cat='전체';chips();list();$('board').scrollIntoView();});
-  $('q').addEventListener('input',function(){st.q=this.value;list();});
-
-  /* 수락 창 */
-  var cur=null,opener=null;
-  function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},3200);}
-  function openTake(id,btn){
-    cur=JOBS.filter(function(j){return j.id===id;})[0];opener=btn;
-    var j=cur;
-    $('mBody').innerHTML='<div class="doc num"><h4>1일 근로계약서 <span>자동 작성</span></h4>'+
-      '<div><span>사업장</span><b>'+j.shop+' '+j.br+'</b></div><div><span>근무</span><b>'+label(j.o)+' '+j.s+'~'+j.e+'</b></div><div><span>업무</span><b>'+j.job+'</b></div>'+
-      '<div><span>시급</span><b>'+won(j.w)+(j.night?' (야간 1.5배)':'')+'</b></div><div><span>예상 임금</span><b>'+won(pay(j))+'</b></div><div><span>지급</span><b>근무 당일 계좌이체</b></div></div>'+
-      '<p class="muted" style="font-size:13.5px;margin-bottom:14px">서명하면 바로 확정되고, 근무 2시간 전에 출근 확인 알림이 가요.</p>'+
-      '<button type="button" class="btn accent block" id="sign">서명하고 수락하기</button>';
-    $('overlay').classList.add('open');$('mClose').focus();
-  }
-  function closeTake(){$('overlay').classList.remove('open');if(opener)opener.focus();}
-  $('jobs').addEventListener('click',function(e){var b=e.target.closest('[data-take]');if(b&&!b.disabled)openTake(+b.getAttribute('data-take'),b);});
-  $('mBody').addEventListener('click',function(e){
-    if(e.target.id!=='sign')return;
-    st.taken[cur.id]=true;closeTake();list();
-    toast(cur.shop+' '+cur.br+' 대타가 확정됐어요. (체험)');
-  });
-  $('mClose').addEventListener('click',closeTake);
-  $('overlay').addEventListener('click',function(e){if(e.target===this)closeTake();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('overlay').classList.contains('open'))closeTake();});
-  $('loginBtn').addEventListener('click',function(){toast('로그인은 바통 앱에서 할 수 있어요.');});
-
-  /* 탭 표시 */
-  function syncTabs(){var y=$('owner').getBoundingClientRect().top;var boss=y<window.innerHeight*0.5&&$('price').getBoundingClientRect().top>0;$('tabBoss').classList.toggle('on',boss);$('tabPart').classList.toggle('on',!boss);}
-  window.addEventListener('scroll',syncTabs,{passive:true});
-
-  /* 사장님 요청 체험 */
-  var LAYERS=[{n:'우리 가게 전·현 직원',c:6,on:true,lock:true},{n:'직원이 초대한 지인',c:4,on:true},{n:'근처 같은 브랜드 매장',c:18,on:true},{n:'근처 같은 업종 경력자',c:25,on:false}];
-  var SH=[{id:'a',t:'오픈 10:00~13:00'},{id:'b',t:'마감 19:00~22:00'}];
-  var os,timer;
-  function oreset(){clearTimeout(timer);os={step:0,day:0,sh:'b',wage:10800,won:false};odraw();}
-  function reach(){return LAYERS.reduce(function(a,l){return a+(l.on?l.c:0);},0);}
-  function owage(){return 3*os.wage;}
-  function odraw(){
-    var h='',low=os.wage<MIN;
-    if(os.step===0){
-      h='<div class="lbl">날짜</div><div class="seg">'+[0,1,2].map(function(o){return '<button type="button" data-oday="'+o+'" aria-pressed="'+(os.day===o)+'">'+label(o)+'</button>';}).join('')+'</div>'+
-        '<div class="lbl">시간</div><div class="seg">'+SH.map(function(s){return '<button type="button" data-osh="'+s.id+'" aria-pressed="'+(os.sh===s.id)+'">'+s.t+'</button>';}).join('')+'</div>'+
-        '<div class="lbl"><label for="owage">시급</label></div><div class="wage-in num"><input id="owage" type="number" inputmode="numeric" step="10" value="'+os.wage+'"><span class="muted" style="font-size:13px">최저 '+won(MIN)+'</span></div>'+
-        (low?'<p class="err">최저시급보다 낮아서 올릴 수 없어요</p>':'')+
-        '<div class="lbl">요청 보낼 범위</div><div class="layers">'+LAYERS.map(function(l,i){return '<button type="button" class="layer'+(l.lock?' lock':'')+'" data-layer="'+i+'" aria-pressed="'+l.on+'"><span class="box" aria-hidden="true">'+(l.on?'✓':'')+'</span>'+l.n+'<small class="num">'+l.c+'명</small></button>';}).join('')+'</div>'+
-        '<div class="sum num"><div><span>요청 받는 사람</span><b>'+reach()+'명</b></div><div class="big"><span>대타 임금 (3시간)</span><b>'+won(owage())+'</b></div><div><span>바통 요금 (근무를 마치면)</span><b>'+won(FEE)+'</b></div></div>'+
-        '<button type="button" class="btn accent block" id="opost"'+(low?' disabled':'')+'>대타 요청 올리기</button>';
-    }else if(os.step===1){
-      var P=[{n:'지윤',c:'#F2541B',d:'전 마감조 · 대타 12회'},{n:'민호',c:'#2F5BEA',d:'주말 직원 · 대타 5회'},{n:'하준',c:'#7E57C2',d:'선릉점 직원'}];
-      h='<ul class="pool">'+P.map(function(p,i){var v=os.won?(i===0?'yes':'no'):'';return '<li class="'+(v==='yes'?'win':'')+'"><span class="av" style="background:'+p.c+'" aria-hidden="true">'+p.n[0]+'</span><span><b>'+p.n+'</b><small>'+p.d+'</small></span><span class="st '+v+'">'+(v==='yes'?'수락':v==='no'?'마감':'알림 감')+'</span></li>';}).join('')+'</ul>'+
-        (os.won?'<button type="button" class="btn block" style="margin-top:14px" data-ogo="2">계약서 확인하기</button>':'<p class="muted center" style="font-size:13.5px;margin-top:12px">'+reach()+'명에게 알림을 보냈어요. 먼저 수락한 한 명으로 정해져요.</p>');
-    }else if(os.step===2){
-      var s=SH.filter(function(x){return x.id===os.sh;})[0];
-      h='<div class="doc num"><h4>1일 근로계약서 <span>자동 작성</span></h4><div><span>근로자</span><b>지윤</b></div><div><span>근무</span><b>'+label(os.day)+' '+s.t.split(' ')[1]+'</b></div><div><span>시급</span><b>'+won(os.wage)+'</b></div><div><span>지급</span><b>근무 당일 계좌이체</b></div></div>'+
-        '<button type="button" class="btn block" data-ogo="3">두 사람 서명 완료 · 근무 마치기</button>';
-    }else if(os.step===3){
-      h='<div class="sum num" style="margin-top:0;padding-top:0;border-top:0"><div class="big"><span>지윤 님 임금</span><b>'+won(owage())+'</b></div><div><span>받는 계좌 (예시)</span><b>가상은행 000-0000-0000</b></div><div><span>바통 요금</span><b>'+won(FEE)+' · 월말 청구</b></div></div>'+
-        '<div class="demo">체험 화면이에요. 실제로 송금하지 마세요.</div><button type="button" class="btn block" data-ogo="4">지윤 님에게 임금 이체했어요</button>';
-    }else{
-      h='<div class="center num"><div class="okmark" aria-hidden="true">✓</div><h3 style="font-size:18px">대타 완료</h3><p class="muted" style="font-size:14px;margin:6px 0 16px">계약서와 임금 '+won(owage())+' 이체 기록이 저장됐어요.<br>바통 요금 3,000원은 월말에 청구돼요.</p><button type="button" class="btn soft" id="oagain">처음부터 다시</button></div>';
-    }
-    $('ownerBody').innerHTML=h;
-  }
-  $('ownerBody').addEventListener('click',function(e){
-    var t=e.target.closest('button');if(!t||t.disabled)return;
-    if(t.hasAttribute('data-oday')){os.day=+t.getAttribute('data-oday');odraw();return;}
-    if(t.hasAttribute('data-osh')){os.sh=t.getAttribute('data-osh');odraw();return;}
-    if(t.hasAttribute('data-layer')){var l=LAYERS[+t.getAttribute('data-layer')];if(!l.lock){l.on=!l.on;odraw();var b=document.querySelector('[data-layer="'+LAYERS.indexOf(l)+'"]');if(b)b.focus();}return;}
-    if(t.id==='opost'){os.step=1;os.won=false;odraw();timer=setTimeout(function(){os.won=true;odraw();},1500);return;}
-    if(t.hasAttribute('data-ogo')){os.step=+t.getAttribute('data-ogo');odraw();return;}
-    if(t.id==='oagain')oreset();
-  });
-  $('ownerBody').addEventListener('change',function(e){if(e.target.id==='owage'){var v=parseInt(e.target.value,10);os.wage=isNaN(v)?0:v;odraw();var w=$('owage');if(w)w.focus();}});
-
-  /* 요금 계산 */
-  function bill(){var n=+$('cnt').value;$('cntOut').textContent=n+'건';$('bill').textContent=won(n*FEE);}
-  $('cnt').addEventListener('input',bill);
-
-  chips();list();oreset();bill();
-})();
-</script>
-</body>
-</html>
+const CH={"1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -6 64 70\" aria-label=\"통이\"><path d=\"M11 32 C8 2 56 2 53 32 L55 55 L9 55 Z\" fill=\"#4A2C2A\"/><path d=\"M14 64 C14 52 22 49 32 49 C42 49 50 52 50 64 Z\" fill=\"#F2541B\" stroke=\"rgba(0,0,0,.07)\"/><path d=\"M23 52 L41 52 L44 64 L20 64 Z\" fill=\"#fff\"/><rect x=\"27.5\" y=\"56\" width=\"9\" height=\"3.6\" rx=\"1.8\" fill=\"#F2541B\" transform=\"rotate(-28 32 58)\"/><circle cx=\"12.5\" cy=\"33\" r=\"3.8\" fill=\"#FFDCC4\"/><circle cx=\"51.5\" cy=\"33\" r=\"3.8\" fill=\"#FFDCC4\"/><circle cx=\"32\" cy=\"31\" r=\"19.5\" fill=\"#FFDCC4\"/><ellipse cx=\"17\" cy=\"40.5\" rx=\"3.6\" ry=\"2.2\" fill=\"#FF8FA3\" opacity=\".85\"/><ellipse cx=\"47\" cy=\"40.5\" rx=\"3.6\" ry=\"2.2\" fill=\"#FF8FA3\" opacity=\".85\"/><path d=\"M20.5 35.5 Q24 30.5 27.5 35.5 M36.5 35.5 Q40 30.5 43.5 35.5\" stroke=\"#2A2230\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M28.5 40.5 Q32 47.5 35.5 40.5 Z\" fill=\"#8A3040\"/><path d=\"M12.5 29 C11 6 53 6 51.5 29 C47 21 39 18 32 18 C25 18 17 21 12.5 29 Z\" fill=\"#4A2C2A\"/><path d=\"M12.5 25 C11 1 53 1 51.5 25 Z\" fill=\"#F2541B\"/><path d=\"M33 23.5 L58 23.5 Q60.5 27.5 55.5 29 L33 29 Z\" fill=\"#C9441A\"/><rect x=\"27\" y=\"9\" width=\"10\" height=\"4\" rx=\"2\" fill=\"#fff\" transform=\"rotate(-28 32 11)\"/></svg>", "2": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -6 64 70\" aria-label=\"토리\"><path d=\"M14 64 C14 52 22 49 32 49 C42 49 50 52 50 64 Z\" fill=\"#F2541B\" stroke=\"rgba(0,0,0,.07)\"/><path d=\"M23 52 L41 52 L44 64 L20 64 Z\" fill=\"#fff\"/><rect x=\"27.5\" y=\"56\" width=\"9\" height=\"3.6\" rx=\"1.8\" fill=\"#F2541B\" transform=\"rotate(-28 32 58)\"/><circle cx=\"12.5\" cy=\"33\" r=\"3.8\" fill=\"#F6CDA9\"/><circle cx=\"51.5\" cy=\"33\" r=\"3.8\" fill=\"#F6CDA9\"/><circle cx=\"32\" cy=\"31\" r=\"19.5\" fill=\"#F6CDA9\"/><ellipse cx=\"17\" cy=\"40.5\" rx=\"3.6\" ry=\"2.2\" fill=\"#FF8FA3\" opacity=\".55\"/><ellipse cx=\"47\" cy=\"40.5\" rx=\"3.6\" ry=\"2.2\" fill=\"#FF8FA3\" opacity=\".55\"/><ellipse cx=\"24\" cy=\"34.5\" rx=\"3.1\" ry=\"3.8\" fill=\"#2A2230\"/><ellipse cx=\"40\" cy=\"34.5\" rx=\"3.1\" ry=\"3.8\" fill=\"#2A2230\"/><circle cx=\"25.2\" cy=\"33.1\" r=\"1.25\" fill=\"#fff\"/><circle cx=\"41.2\" cy=\"33.1\" r=\"1.25\" fill=\"#fff\"/><circle cx=\"23\" cy=\"36.3\" r=\".6\" fill=\"#fff\"/><circle cx=\"39\" cy=\"36.3\" r=\".6\" fill=\"#fff\"/><path d=\"M29.5 41 Q32 43.8 34.5 41\" stroke=\"#2A2230\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M12.5 29 C11 6 53 6 51.5 29 C47 21 39 18 32 18 C25 18 17 21 12.5 29 Z\" fill=\"#2B2B3A\"/><path d=\"M12.5 25 C11 1 53 1 51.5 25 Z\" fill=\"#F2541B\"/><path d=\"M33 23.5 L58 23.5 Q60.5 27.5 55.5 29 L33 29 Z\" fill=\"#C9441A\"/><rect x=\"27\" y=\"9\" width=\"10\" height=\"4\" rx=\"2\" fill=\"#fff\" transform=\"rotate(-28 32 11)\"/></svg>", "3": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -6 64 70\" aria-label=\"몽이\"><path d=\"M11 32 C9 4 55 4 53 32 L52 46 L12 46 Z\" fill=\"#8A4B2A\"/><path d=\"M14 64 C14 52 22 49 32 49 C42 49 50 52 50 64 Z\" fill=\"#FFFFFF\" stroke=\"rgba(0,0,0,.07)\"/><circle cx=\"32\" cy=\"55.5\" r=\"1.4\" fill=\"#D9CFC6\"/><circle cx=\"32\" cy=\"60.5\" r=\"1.4\" fill=\"#D9CFC6\"/><circle cx=\"12.5\" cy=\"33\" r=\"3.8\" fill=\"#FFDCC4\"/><circle cx=\"51.5\" cy=\"33\" r=\"3.8\" fill=\"#FFDCC4\"/><circle cx=\"32\" cy=\"31\" r=\"19.5\" fill=\"#FFDCC4\"/><ellipse cx=\"17\" cy=\"40.5\" rx=\"3.6\" ry=\"2.2\" fill=\"#FF8FA3\" opacity=\".85\"/><ellipse cx=\"47\" cy=\"40.5\" rx=\"3.6\" ry=\"2.2\" fill=\"#FF8FA3\" opacity=\".85\"/><path d=\"M20.5 35.5 Q24 30.5 27.5 35.5 M36.5 35.5 Q40 30.5 43.5 35.5\" stroke=\"#2A2230\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M28.5 40.5 Q32 47.5 35.5 40.5 Z\" fill=\"#8A3040\"/><path d=\"M12.5 29 C11 6 53 6 51.5 29 C47 21 39 18 32 18 C25 18 17 21 12.5 29 Z\" fill=\"#8A4B2A\"/><path d=\"M13 25 C2 23 5 5 18 8 C21 -3 43 -3 46 8 C59 5 62 23 51 25 Z\" fill=\"#fff\" stroke=\"#EADFD5\" stroke-width=\"1.2\"/><rect x=\"13\" y=\"22\" width=\"38\" height=\"6\" rx=\"3\" fill=\"#fff\" stroke=\"#EADFD5\" stroke-width=\"1.2\"/></svg>", "4": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -6 64 70\" aria-label=\"끼니\"><path d=\"M14 64 C14 52 22 49 32 49 C42 49 50 52 50 64 Z\" fill=\"#2E9E6B\" stroke=\"rgba(0,0,0,.07)\"/><path d=\"M23 52 L41 52 L44 64 L20 64 Z\" fill=\"#fff\"/><rect x=\"28\" y=\"57\" width=\"8\" height=\"4.5\" rx=\"1.2\" fill=\"#E3F4EB\"/><circle cx=\"12.5\" cy=\"33\" r=\"3.8\" fill=\"#EDBB95\"/><circle cx=\"51.5\" cy=\"33\" r=\"3.8\" fill=\"#EDBB95\"/><circle cx=\"32\" cy=\"31\" r=\"19.5\" fill=\"#EDBB95\"/><ellipse cx=\"17\" cy=\"40.5\" rx=\"3.6\" ry=\"2.2\" fill=\"#FF8FA3\" opacity=\".55\"/><ellipse cx=\"47\" cy=\"40.5\" rx=\"3.6\" ry=\"2.2\" fill=\"#FF8FA3\" opacity=\".55\"/><ellipse cx=\"24\" cy=\"34.5\" rx=\"3.1\" ry=\"3.8\" fill=\"#2A2230\"/><ellipse cx=\"40\" cy=\"34.5\" rx=\"3.1\" ry=\"3.8\" fill=\"#2A2230\"/><circle cx=\"25.2\" cy=\"33.1\" r=\"1.25\" fill=\"#fff\"/><circle cx=\"41.2\" cy=\"33.1\" r=\"1.25\" fill=\"#fff\"/><circle cx=\"23\" cy=\"36.3\" r=\".6\" fill=\"#fff\"/><circle cx=\"39\" cy=\"36.3\" r=\".6\" fill=\"#fff\"/><path d=\"M29.5 41 Q32 43.8 34.5 41\" stroke=\"#2A2230\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M12.5 29 C11 6 53 6 51.5 29 C47 21 39 18 32 18 C25 18 17 21 12.5 29 Z\" fill=\"#1E1A24\"/><path d=\"M12.5 25 Q32 14 51.5 25 L51.5 29.5 Q32 18.5 12.5 29.5 Z\" fill=\"#2E9E6B\"/><path d=\"M50 24 L59 19 L58 30 Z\" fill=\"#2E9E6B\"/></svg>", "5": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -6 64 70\" aria-label=\"온이\"><circle cx=\"8.5\" cy=\"37\" r=\"6\" fill=\"#2B1E3A\"/><circle cx=\"55.5\" cy=\"37\" r=\"6\" fill=\"#2B1E3A\"/><path d=\"M14 64 C14 52 22 49 32 49 C42 49 50 52 50 64 Z\" fill=\"#2F5BEA\" stroke=\"rgba(0,0,0,.07)\"/><rect x=\"36\" y=\"54\" width=\"9\" height=\"5.5\" rx=\"1.2\" fill=\"#fff\"/><rect x=\"37.6\" y=\"55.8\" width=\"5.8\" height=\"1.4\" rx=\".7\" fill=\"#2F5BEA\"/><circle cx=\"12.5\" cy=\"33\" r=\"3.8\" fill=\"#FFE3CE\"/><circle cx=\"51.5\" cy=\"33\" r=\"3.8\" fill=\"#FFE3CE\"/><circle cx=\"32\" cy=\"31\" r=\"19.5\" fill=\"#FFE3CE\"/><ellipse cx=\"17\" cy=\"40.5\" rx=\"3.6\" ry=\"2.2\" fill=\"#FF8FA3\" opacity=\".85\"/><ellipse cx=\"47\" cy=\"40.5\" rx=\"3.6\" ry=\"2.2\" fill=\"#FF8FA3\" opacity=\".85\"/><path d=\"M20.5 35.5 Q24 30.5 27.5 35.5 M36.5 35.5 Q40 30.5 43.5 35.5\" stroke=\"#2A2230\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M28.5 40.5 Q32 47.5 35.5 40.5 Z\" fill=\"#8A3040\"/><path d=\"M12.5 29 C11 6 53 6 51.5 29 C47 21 39 18 32 18 C25 18 17 21 12.5 29 Z\" fill=\"#2B1E3A\"/><path d=\"M12.5 25 C11 1 53 1 51.5 25 Z\" fill=\"#2F5BEA\"/><path d=\"M33 23.5 L58 23.5 Q60.5 27.5 55.5 29 L33 29 Z\" fill=\"#2447BB\"/></svg>", "6": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -6 64 70\" aria-label=\"빵식\"><path d=\"M14 64 C14 52 22 49 32 49 C42 49 50 52 50 64 Z\" fill=\"#FFFFFF\" stroke=\"rgba(0,0,0,.07)\"/><circle cx=\"32\" cy=\"55.5\" r=\"1.4\" fill=\"#D9CFC6\"/><circle cx=\"32\" cy=\"60.5\" r=\"1.4\" fill=\"#D9CFC6\"/><circle cx=\"12.5\" cy=\"33\" r=\"3.8\" fill=\"#F6CDA9\"/><circle cx=\"51.5\" cy=\"33\" r=\"3.8\" fill=\"#F6CDA9\"/><circle cx=\"32\" cy=\"31\" r=\"19.5\" fill=\"#F6CDA9\"/><ellipse cx=\"17\" cy=\"40.5\" rx=\"3.6\" ry=\"2.2\" fill=\"#FF8FA3\" opacity=\".55\"/><ellipse cx=\"47\" cy=\"40.5\" rx=\"3.6\" ry=\"2.2\" fill=\"#FF8FA3\" opacity=\".55\"/><ellipse cx=\"24\" cy=\"34.5\" rx=\"3.1\" ry=\"3.8\" fill=\"#2A2230\"/><ellipse cx=\"40\" cy=\"34.5\" rx=\"3.1\" ry=\"3.8\" fill=\"#2A2230\"/><circle cx=\"25.2\" cy=\"33.1\" r=\"1.25\" fill=\"#fff\"/><circle cx=\"41.2\" cy=\"33.1\" r=\"1.25\" fill=\"#fff\"/><circle cx=\"23\" cy=\"36.3\" r=\".6\" fill=\"#fff\"/><circle cx=\"39\" cy=\"36.3\" r=\".6\" fill=\"#fff\"/><path d=\"M29.5 41 Q32 43.8 34.5 41\" stroke=\"#2A2230\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M12.5 29 C11 6 53 6 51.5 29 C47 21 39 18 32 18 C25 18 17 21 12.5 29 Z\" fill=\"#5B3A2A\"/><path d=\"M13 25 C2 23 5 5 18 8 C21 -3 43 -3 46 8 C59 5 62 23 51 25 Z\" fill=\"#fff\" stroke=\"#EADFD5\" stroke-width=\"1.2\"/><rect x=\"13\" y=\"22\" width=\"38\" height=\"6\" rx=\"3\" fill=\"#fff\" stroke=\"#EADFD5\" stroke-width=\"1.2\"/></svg>", "0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -6 64 70\" aria-label=\"펑크\"><path d=\"M37 12 Q43 4 50 8\" stroke=\"#B88A5A\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"51.5\" cy=\"7\" r=\"5\" fill=\"#FFB703\"/><circle cx=\"51.5\" cy=\"7\" r=\"2.4\" fill=\"#FF5A36\"/><circle cx=\"32\" cy=\"39\" r=\"23\" fill=\"#3A3946\"/><ellipse cx=\"22\" cy=\"26\" rx=\"6.5\" ry=\"3.8\" fill=\"#fff\" opacity=\".22\" transform=\"rotate(-30 22 26)\"/><rect x=\"24\" y=\"11\" width=\"16\" height=\"9\" rx=\"3\" fill=\"#5A5968\"/><ellipse cx=\"15.5\" cy=\"46\" rx=\"3.2\" ry=\"2.2\" fill=\"#E03B2F\" opacity=\".75\"/><ellipse cx=\"48.5\" cy=\"46\" rx=\"3.2\" ry=\"2.2\" fill=\"#E03B2F\" opacity=\".75\"/><ellipse cx=\"24\" cy=\"37\" rx=\"5.5\" ry=\"6.5\" fill=\"#fff\"/><ellipse cx=\"40\" cy=\"37\" rx=\"5.5\" ry=\"6.5\" fill=\"#fff\"/><circle cx=\"25\" cy=\"38\" r=\"3.2\" fill=\"#2A2230\"/><circle cx=\"39\" cy=\"38\" r=\"3.2\" fill=\"#2A2230\"/><circle cx=\"26\" cy=\"36.6\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"40\" cy=\"36.6\" r=\"1.1\" fill=\"#fff\"/><path d=\"M17 27.5 L28.5 31.5 M47 27.5 L35.5 31.5\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M28 50 Q32 46 36 50\" stroke=\"#fff\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/></svg>"};
+const MENU=[['home','홈'],['owner','사장님'],['alba','알바생'],['jobs','대타 공고'],['pricing','요금'],['safety','안전'],['crew','캐릭터'],['game','게임'],['contact','문의']];
+const $=s=>document.querySelector(s);
+const won=n=>Number(n).toLocaleString('ko-KR')+'원';
+const DOW=['일','월','화','수','목','금','토'];
+function day(n){const d=new Date();d.setDate(d.getDate()+n);return (d.getMonth()+1)+'/'+d.getDate()+'('+DOW[d.getDay()]+')'}
+const JOBS=[
+{id:1,shop:'바통 카페',cat:'카페',role:'오픈 홀·바리스타 보조',off:2,t:'09:00~12:00',wage:10800,c:1,tasks:['오픈 준비, 매장 청소','주문 받기와 음료 전달','마감 전 재고 체크'],need:'바통 카페 근무 경험이 있는 분'},
+{id:2,shop:'바통 카페',cat:'카페',role:'마감 설거지·정리',off:3,t:'18:00~21:00',wage:10800,c:2,tasks:['컵·기구 세척','바닥 청소와 쓰레기 정리','정산 보조'],need:'바통 카페 근무 경험이 있는 분'},
+{id:3,shop:'모닝베이글',cat:'베이글',role:'오전 진열·포장',off:4,t:'07:00~10:00',wage:11000,c:3,tasks:['베이글 진열','포장과 계산','매장 정리'],need:'모닝베이글 근무 경험이 있는 분'},
+{id:4,shop:'한끼분식',cat:'분식',role:'점심 홀 서빙',off:5,t:'11:00~14:00',wage:11500,c:4,tasks:['주문 받기, 서빙','테이블 정리','배달 포장 보조'],need:'한끼분식 근무 경험이 있는 분'},
+{id:5,shop:'온동네 편의점',cat:'편의점',role:'저녁 계산대',off:6,t:'18:00~21:00',wage:10900,c:5,tasks:['계산과 상품 진열','유통기한 확인','매장 청소'],need:'온동네 편의점 근무 경험이 있는 분'},
+{id:6,shop:'모닝베이글',cat:'베이글',role:'오후 카운터',off:7,t:'14:00~17:00',wage:11000,c:6,tasks:['주문과 계산','샌드위치 만들기 보조','마감 정리'],need:'모닝베이글 근무 경험이 있는 분'}];
+const CREW=[
+{id:1,n:'통이',shop:'바통 카페',role:'마감조 리더',p:'꼼꼼한 리더. 마감 체크리스트를 외우고 있어요.',look:'주황 캡, 긴 머리',q:'마감은 맡겨 주세요!'},
+{id:2,n:'토리',shop:'바통 카페',role:'오픈조',p:'아침형 인간. 문 여는 시간에 제일 신나요.',look:'주황 캡, 짧은 머리',q:'오픈은 내 몫!'},
+{id:3,n:'몽이',shop:'모닝베이글',role:'오전 막내',p:'빵 냄새를 제일 먼저 알아채요.',look:'요리사 모자, 단발',q:'오늘 갓 구운 거예요!'},
+{id:4,n:'끼니',shop:'한끼분식',role:'점심 홀 에이스',p:'손이 빨라서 점심시간에 가장 든든해요.',look:'초록 두건',q:'주문 나왔습니다!'},
+{id:5,n:'온이',shop:'온동네 편의점',role:'저녁 계산대',p:'차분하고 침착해요. 손님 얼굴을 잘 기억해요.',look:'파란 캡, 양 갈래',q:'어서 오세요!'},
+{id:6,n:'빵식',shop:'모닝베이글',role:'오후조 베테랑',p:'느긋하지만 실수는 없어요.',look:'요리사 모자',q:'천천히, 정확하게.'}];
+const jobCard=j=>`<a class="card job" href="#jobs-${j.id}"><div class="top">${CH[j.c]}<div><span class="tag">${j.cat}</span><h3>${j.shop}</h3><div class="muted">${j.role}</div></div></div><div class="pay-row"><span>${day(j.off)} ${j.t}</span><b>${won(j.wage*3)}</b></div><span class="muted">시급 ${won(j.wage)} · 3시간</span></a>`;
+const PAGES={};
+PAGES['home']=()=>`
+<div class="hero"><div><div class="eyebrow">알바 대타 서비스</div><h1>근무에 구멍이 나면,<br>해 본 사람에게 넘겨요</h1><p class="lead">사장님은 빈 근무를 올리고, 알바생은 되는 날만 수락해요. 우리 가게를 겪어 본 사람이라 처음부터 믿을 수 있어요.</p>
+<div class="btns"><a class="btn" href="#owner">사장님으로 시작</a><a class="btn ghost" href="#jobs">대타 공고 보기</a><a class="btn dark" href="#pay">결제 체험</a></div></div>
+<video controls playsinline preload="metadata" poster="promo_poster.jpg" aria-label="바통 홍보 영상 15초"><source src="promo_15s.mp4" type="video/mp4"></video></div>
+<section class="blk"><div class="eyebrow">왜 필요할까요</div><h2>사장님의 가장 흔한 고민이에요</h2>
+<div class="grid g3"><div class="card"><div class="big">45.1%</div><p>일손이 부족한 채로 매장을 운영하는 사장님 비율</p></div><div class="card"><div class="big">62.8%</div><p>일손 부족의 이유로 ‘잦은 퇴사와 이직’을 꼽은 사장님 (일손 부족 사장님 중)</p></div><div class="card"><div class="big">77.3%</div><p>알바생 노쇼를 겪은 적 있는 자영업자 비율</p></div></div>
+<p class="src">출처: 알바몬 사장님 설문 2022(191명), 알바천국 자영업자 설문(256명, 2024.4 보도)</p></section>
+<section class="blk"><div class="eyebrow">이용 방법</div><h2>3단계면 끝나요</h2>
+<div class="grid g3"><div class="card step"><div class="num">1</div><div><h3>빈 근무 올리기</h3><p>날짜와 시간, 시급만 적어요.</p></div></div><div class="card step"><div class="num">2</div><div><h3>해 본 사람에게 알림</h3><p>대타 풀에 한꺼번에 알림이 가요.</p></div></div><div class="card step"><div class="num">3</div><div><h3>수락하면 확정</h3><p>1일 근로계약서가 자동으로 만들어져요.</p></div></div></div></section>
+<section class="blk"><div class="eyebrow">지금 올라온 공고</div><h2>대타 공고 미리 보기</h2><div class="grid">${JOBS.slice(0,3).map(jobCard).join('')}</div><div class="btns"><a class="btn ghost" href="#jobs">공고 전체 보기</a></div><p class="src">공고는 모두 예시이며 실제 가게가 아니에요.</p></section>
+<section class="blk two"><div class="card soft"><div class="eyebrow">요금</div><h2>성공했을 때만 3,000원</h2><p>대타가 근무를 끝낸 건당 3,000원, 월말에 한 번 청구해요. 못 구하거나 노쇼가 나면 0원이에요. 알바생은 무료예요.</p><div class="btns"><a class="btn" href="#pricing">요금 자세히</a></div></div>
+<div class="card dark"><div class="eyebrow" style="color:#FFB08F">바통 두더지 게임</div><h2>펑크를 피해 점수 모으기</h2><p>30·45·60점이면 가상 쿠폰! 일주일에 한 번 도전할 수 있어요.</p><div class="btns"><a class="btn" href="#game">게임 보기</a></div></div></section>`;
+PAGES['owner']=()=>`<div class="eyebrow">사장님</div><h1>빈 근무, 5분이면 채워요</h1><p class="lead">단톡방에 “대타 되시는 분?”을 올리지 않아도 돼요.</p>
+<section class="blk"><h2>이용 순서</h2><div class="grid">${[['빈 근무 올리기','날짜·시간(3시간 단위)·시급을 적어요. 최저임금보다 낮으면 올릴 수 없어요.'],['대타 풀 범위 고르기','아래 4단계 중 알림 받을 단계를 켜고 꺼요.'],['먼저 수락한 한 명 확정','가장 먼저 수락한 사람으로 바로 확정돼요.'],['1일 근로계약서 확인','두 사람이 서명하면 근무를 시작해요.'],['근무 확인과 이체','출근 2시간 전 확인 알림. 임금은 사장님이 직접 이체해요.']].map((s,i)=>`<div class="card step"><div class="num">${i+1}</div><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join('')}</div></section>
+<section class="blk"><h2>4단계 대타 풀</h2><p>작은 가게도 사람이 모자라지 않게, 가까운 사람부터 넓혀 가요. 사장님이 단계를 켜고 꺼요.</p><div class="grid">${[['1단계','우리 가게 전·현 직원','가장 믿을 수 있는 사람'],['2단계','직원의 지인','직원이 소개한 사람'],['3단계','근처 같은 브랜드 매장 직원','같은 유니폼, 같은 업무'],['4단계','근처 같은 업종 경력자','경력은 있지만 우리 가게는 처음']].map(s=>`<div class="card"><span class="tag">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('')}</div></section>
+<section class="blk two"><div class="card"><h2>월 청구액 계산기</h2><label for="n">한 달에 대타로 끝난 근무 횟수</label><input id="n" type="number" min="0" max="100" value="4" inputmode="numeric"><div class="pay-row"><span>건당 요금</span><b>3,000원</b></div><div class="pay-row"><span>이번 달 청구액</span><b id="tot" class="big" style="font-size:36px">12,000원</b></div><div class="btns"><a class="btn dark" id="goPay" href="#pay">이 금액으로 결제 체험</a></div></div>
+<div class="card soft"><h2>노쇼가 나면?</h2><p>① 근무 2시간 전 출근 확인 알림 → ② 응답이 없으면 대타 풀에 즉시 재요청 → ③ 이 건은 요금 0원 → ④ 노쇼가 3번 쌓이면 대타 풀에서 제외돼요.</p><a class="btn ghost" href="#safety">안전 장치 보기</a></div></section>`;
+PAGES['alba']=()=>`<div class="eyebrow">알바생</div><h1>되는 날만, 일해 본 곳에서</h1><p class="lead">내가 일해 본 가게의 대타 공고만 보여요. 알바생은 언제나 무료예요.</p>
+<section class="blk"><h2>이용 순서</h2><div class="grid">${[['가입·본인 인증','만 18세 이상만 가입할 수 있어요.'],['대타 풀 등록 동의','일해 본 가게의 사장님이 동의해야 풀에 들어가요.'],['공고 수락','되는 날, 되는 시간만 눌러요.'],['1일 근로계약서 서명','임금, 시간, 휴게가 적힌 계약서가 자동으로 만들어져요.'],['출근 확인 후 근무','근무 2시간 전 알림. 임금은 사장님에게 직접 받아요.']].map((s,i)=>`<div class="card step"><div class="num">${i+1}</div><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join('')}</div></section>
+<section class="blk two"><div class="card"><h2>예상 임금 계산기</h2><label for="w">시급(원)</label><input id="w" type="number" min="10320" value="10800" inputmode="numeric"><label for="h">근무 시간</label><select id="h"><option>3</option></select><div class="pay-row"><span>예상 임금</span><b id="est" class="big" style="font-size:36px">32,400원</b></div><p class="mini">3시간 단위 공고라 휴게시간이 필요 없어요. 4시간 이상 일하면 30분 휴게를 줘야 해요.</p></div>
+<div class="card soft"><h2>이런 점이 좋아요</h2><ul><li>내가 일해 본 가게라 적응이 빨라요</li><li>되는 날만 골라서 수락해요</li><li>하루만 일해도 근로계약서를 써요</li><li>시급은 최저임금 이상만 올라와요</li></ul><a class="btn" href="#jobs">대타 공고 보기</a></div></section>`;
+let FILTER='전체';
+PAGES['jobs']=()=>{const cats=['전체','카페','베이글','분식','편의점'];const list=JOBS.filter(j=>FILTER==='전체'||j.cat===FILTER);return `<div class="eyebrow">대타 공고</div><h1>지금 올라온 대타 공고</h1><p class="lead">카드를 누르면 바로 상세 정보가 열려요. 공고는 예시예요.</p><div class="chips" role="group" aria-label="업종 필터">${cats.map(c=>`<button class="chip ${c===FILTER?'on':''}" data-cat="${c}" aria-pressed="${c===FILTER}">${c}</button>`).join('')}</div><div class="grid">${list.map(jobCard).join('')}</div>`};
+function jobDetail(id){const j=JOBS.find(x=>x.id==id);if(!j)return PAGES['home']();const acc=LS('baton-acc-'+j.id)==='1';const pay=j.wage*3;return `<div class="crumb"><a href="#jobs">← 대타 공고</a></div><div class="two"><div><span class="tag">${j.cat}</span><h1>${j.shop}<br><small style="font-size:.5em;color:var(--sub)">${j.role}</small></h1><div class="card"><div class="pay-row"><span>날짜</span><b>${day(j.off)}</b></div><div class="pay-row"><span>시간</span><b>${j.t} (3시간)</b></div><div class="pay-row"><span>시급</span><b>${won(j.wage)}</b></div><div class="pay-row"><span>예상 임금</span><b>${won(pay)}</b></div><div class="pay-row"><span>지원 자격</span><b>${j.need}</b></div></div></div><div style="text-align:center">${CH[j.c]}</div></div>
+<section class="blk two"><div class="card"><h3>하는 일</h3><ul>${j.tasks.map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="card"><h3>1일 근로계약서 미리 보기</h3><ul><li>근로 기간: ${day(j.off)} 하루</li><li>시간: ${j.t}, 휴게 없음(3시간)</li><li>임금: 시급 ${won(j.wage)}, 직접 이체</li><li>최저임금 이상 확인 완료</li></ul></div></section>
+<div class="card soft"><h3>${acc?'수락했어요':'이 근무 수락하기'}</h3><p>${acc?'계약서에 서명하면 확정돼요. 근무 2시간 전에 출근 확인 알림이 가요. (체험용이라 실제 알림은 가지 않아요.)':'수락하면 1일 근로계약서가 만들어져요. (체험용이라 실제로 확정되지는 않아요.)'}</p><button class="btn ${acc?'ghost':''}" id="acc" data-id="${j.id}">${acc?'수락 취소':'수락하기'}</button> <a class="btn ghost" href="#jobs">다른 공고 보기</a></div>`}
+PAGES['pricing']=()=>`<div class="eyebrow">요금</div><h1>성공했을 때만 3,000원</h1><p class="lead">월 구독료는 없어요. 대타가 근무를 끝낸 건당 3,000원을 월말에 한 번 청구해요.</p>
+<div class="grid g3" style="margin-top:24px"><div class="card soft"><div class="big">3,000원</div><p>사장님, 완료된 대타 1건당</p></div><div class="card"><div class="big">0원</div><p>대타를 못 구했거나 노쇼가 난 건</p></div><div class="card"><div class="big">무료</div><p>알바생은 언제나</p></div></div>
+<section class="blk"><h2>이렇게 바꿨어요</h2><div class="tablewrap"><table><tr><th>구분</th><th>처음 계획</th><th>지금</th></tr><tr><td>요금 방식</td><td>월 구독료 9,900원</td><td>완료 1건당 3,000원, 월말 청구</td></tr><tr><td>대타가 없을 때</td><td>구독료는 그대로</td><td>0원</td></tr><tr><td>본사 요금</td><td>프랜차이즈 본사에도 청구</td><td>없음</td></tr></table></div></section>
+<section class="blk two"><div class="card"><h2>법정 상한 확인기</h2><p class="mini">수수료를 받고 일자리를 이어 줄 때, 고용기간이 3개월 미만이면 소개요금은 그 기간 임금의 30% 이하여야 해요.</p><label for="pw">시급(원)</label><input id="pw" type="number" value="10800" inputmode="numeric"><div class="pay-row"><span>3시간 임금</span><b id="p1">32,400원</b></div><div class="pay-row"><span>30% 상한</span><b id="p2">9,720원</b></div><div class="pay-row"><span>바통 요금 3,000원은</span><b id="p3" class="ok">9.3% (상한 이내)</b></div></div>
+<div class="card soft"><h2>한눈에 보는 예시</h2><div class="pay-row"><span>한 달 2건</span><b>6,000원</b></div><div class="pay-row"><span>한 달 4건</span><b>12,000원</b></div><div class="pay-row"><span>한 달 10건</span><b>30,000원</b></div><div class="btns"><a class="btn dark" href="#pay">결제 체험하기</a></div></div></section>`;
+PAGES['safety']=()=>`<div class="eyebrow">안전</div><h1>안심하고 맡기는 6가지 장치</h1><p class="lead">하루만 일해도 계약서를 쓰고, 모르는 사람은 들어오지 못해요.</p><div class="grid" style="margin-top:24px">${[['만 18세 이상 본인 인증','가입은 본인 인증을 마친 만 18세 이상만 할 수 있어요.'],['동의한 사람만 대타 풀에','일해 본 가게의 사장님과 본인이 동의해야 등록돼요. 연락처는 풀 밖에 공개되지 않아요.'],['1일 근로계약서','수락하면 임금·시간·휴게가 적힌 계약서가 만들어지고 두 사람이 서명해요.'],['출근 2시간 전 확인','확인이 없으면 바로 다른 사람에게 재요청해요. 그 건은 요금 0원이에요.'],['노쇼 3번이면 풀에서 제외','반복되는 노쇼는 대타 풀에서 빠져요.'],['최저임금 아래는 등록 불가','공고 시급이 최저임금(올해 10,320원, 내년 10,700원)보다 낮으면 올릴 수 없어요.']].map((s,i)=>`<div class="card"><div class="num" style="margin-bottom:10px">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div><div class="btns"><a class="btn ghost" href="#law">법과 규정 자세히</a><a class="btn" href="#faq">자주 묻는 질문</a></div>`;
+PAGES['law']=()=>`<div class="crumb"><a href="#safety">← 안전</a></div><div class="eyebrow">법과 규정</div><h1>지켜야 할 규정을 정리했어요</h1><p class="lead">법률 자문이 아니라 공개된 자료를 정리한 내용이에요. 정식 운영 전에는 전문가 확인이 필요해요.</p>
+<div class="tablewrap" style="margin-top:20px"><table><tr><th style="width:26%">항목</th><th>내용</th></tr>
+<tr><td><b>유료직업소개사업 등록</b></td><td>수수료를 받고 구인자와 구직자를 이어 주는 일은 직업안정법상 유료직업소개사업에 해당할 수 있어요. 등록에는 전용면적 10㎡ 이상 사무실, 예치금 또는 보증보험 1천만원, 대표자 자격(직업상담사·공인노무사·사회복지사 자격 또는 관련 경력 2년 이상 등 중 하나)과 상담원 1명 이상이 필요하고, 법인은 납입자본금 5천만원 이상이에요.</td></tr>
+<tr><td><b>소개요금 상한</b></td><td>근로계약이 맺어진 뒤에 받을 수 있고, 고용기간 3개월 미만이면 그 기간 임금의 30% 이하예요. 고시된 요금 밖의 금품은 받을 수 없어요.</td></tr>
+<tr><td><b>최저임금</b></td><td>2026년 10,320원, 2027년 10,700원(3.7% 인상, 2027.1.1부터).</td></tr>
+<tr><td><b>휴게시간</b></td><td>근로시간 4시간이면 30분 이상. 그래서 대타 공고는 3시간 단위예요.</td></tr>
+<tr><td><b>야간근로</b></td><td>밤 10시~아침 6시 근무는 통상임금의 50% 이상 가산(5인 이상 사업장).</td></tr>
+<tr><td><b>근로계약서</b></td><td>근로계약을 맺을 때 임금·근로시간 등을 서면으로 밝혀야 해요. 하루 근무도 마찬가지예요.</td></tr></table></div>
+<div class="card soft" style="margin-top:20px"><h3>이 홈페이지의 상태</h3><p>수업 과제용 체험판이에요. 정식으로 알바생과 사장님을 이어 주려면 위 등록 절차를 먼저 마쳐야 하고, 그전에는 사장님이 자기 가게 직원만으로 대타 풀을 쓰는 1단계 도구로 시작하는 계획이에요.</p></div>
+<p class="src">출처: 직업안정법·시행규칙(유료직업소개사업 등록, 소개요금), 지자체 직업소개소 등록 안내, 고용노동부 2027년 최저임금 발표(2026.7.14), 근로기준법 제17조·제54조·제56조.</p>`;
+PAGES['crew']=()=>`<div class="eyebrow">캐릭터</div><h1>바통 크루를 만나 보세요</h1><p class="lead">가게 유니폼이 곧 캐릭터예요. 카드를 누르면 자세한 소개가 열려요. <a href="#world" style="color:var(--od);font-weight:800">세계관 보기</a></p><div class="grid g3" style="margin-top:20px">${CREW.map(c=>`<a class="card job" href="#crew-${c.id}" style="align-items:center;text-align:center">${CH[c.id]}<h3>${c.n}</h3><span class="tag">${c.shop}</span><span class="muted">${c.role}</span></a>`).join('')}<a class="card job dark" href="#crew-0" style="align-items:center;text-align:center;background:var(--ink);color:#fff">${CH[0]}<h3>펑크</h3><span class="tag">악당</span><span style="color:#D9D3E6">근무에 구멍을 내는 폭탄</span></a></div>`;
+function crewDetail(id){if(id==0)return `<div class="crumb"><a href="#crew">← 캐릭터</a></div><div class="two"><div><span class="tag">악당</span><h1>펑크</h1><p class="lead">‘근무 펑크’에서 온 폭탄 악당이에요. 바통 마을의 근무표에 몰래 구멍을 내요.</p><div class="card"><div class="pay-row"><span>약점</span><b>해 본 사람 크루</b></div><div class="pay-row"><span>게임에서</span><b>누르면 −3점</b></div></div><div class="btns"><a class="btn" href="#game">게임에서 피해 보기</a></div></div><div style="max-width:320px;margin:auto">${CH[0]}</div></div>`;const c=CREW.find(x=>x.id==id);if(!c)return PAGES['crew']();return `<div class="crumb"><a href="#crew">← 캐릭터</a></div><div class="two"><div><span class="tag">${c.shop}</span><h1>${c.n}</h1><p class="lead">${c.role}</p><div class="card"><div class="pay-row"><span>성격</span><b style="text-align:right">${c.p}</b></div><div class="pay-row"><span>모습</span><b>${c.look}</b></div><div class="pay-row"><span>입버릇</span><b>“${c.q}”</b></div></div><div class="btns"><a class="btn" href="#jobs">${c.shop} 공고 보기</a></div></div><div style="max-width:320px;margin:auto">${CH[c.id]}</div></div>`}
+PAGES['world']=()=>`<div class="crumb"><a href="#crew">← 캐릭터</a></div><div class="eyebrow">세계관</div><h1>바통 마을은 릴레이 트랙이에요</h1><div class="grid" style="margin-top:20px">${[['동네 가게는 한 트랙 위에 있어요','카페, 베이글, 분식, 편의점이 둥글게 이어져 있어요.'],['근무는 바통이에요','달리던 사람이 못 뛰게 되면 다음 주자에게 넘겨요.'],['펑크가 나타나면 크루가 이어 달려요','펑크는 근무에 구멍을 내는 악당이에요.'],['트랙에는 해 본 사람만 들어와요','모르는 사람의 공고는 보이지 않아요.']].map((s,i)=>`<div class="card step"><div class="num">${i+1}</div><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join('')}</div><div class="btns"><a class="btn" href="#crew">크루 만나기</a></div>`;
+PAGES['game']=()=>`<div class="eyebrow">게임</div><h1>바통 두더지 게임: 대타 잡기</h1><p class="lead">구멍에서 나오는 크루를 눌러 점수를 모으고, 펑크(폭탄)는 피하세요.</p>
+<div class="grid g3" style="margin-top:20px"><div class="card"><h3>규칙</h3><ul><li>30초, 구멍 9개</li><li>크루 +1점, 3번 연속이면 2점씩</li><li>펑크 −3점, 빈 구멍 −1점</li><li>10초마다 빨라져요</li></ul></div><div class="card soft"><h3>가상 쿠폰</h3><ul><li>30점 BATON-30</li><li>45점 BATON-45</li><li>60점 BATON-60</li></ul><p class="mini">일주일에 한 번만 도전할 수 있어요. 연습 모드는 계속할 수 있어요.</p></div><div class="card dark"><h3>지금 해 보기</h3><p>게임은 새 창에서 열려요.</p><a class="btn" href="https://claude.ai/artifact/GUnR695kuZsX3PJbZ7sBjJ" target="_blank" rel="noopener">게임 시작</a></div></div>
+<div class="grid g3" style="margin-top:18px">${[1,2,3,4,5,6,0].map(i=>`<div class="card" style="text-align:center">${CH[i]}</div>`).join('')}</div>`;
+const FAQ=[['바통은 뭐예요?','근무에 구멍이 났을 때 그 가게에서 일해 본 사람에게 대타를 부탁하는 서비스예요.'],['알바생도 돈을 내나요?','아니요. 알바생은 언제나 무료예요.'],['요금은 얼마예요?','대타가 근무를 끝낸 건당 3,000원이고 월말에 한 번 청구해요. 구독료는 없어요.'],['대타를 못 구하면요?','그 건은 요금이 0원이에요.'],['노쇼가 나면요?','근무 2시간 전 확인에서 걸러서 다른 사람에게 재요청하고, 그 건은 0원이에요. 노쇼가 3번 쌓이면 대타 풀에서 빠져요.'],['누가 대타 풀에 들어가요?','우리 가게 전·현 직원, 직원의 지인, 근처 같은 브랜드 직원, 근처 같은 업종 경력자 순으로 사장님이 범위를 정해요. 동의한 사람만 등록돼요.'],['계약서는 어떻게 써요?','수락하면 하루짜리 근로계약서가 자동으로 만들어지고 두 사람이 서명해요.'],['미성년자도 할 수 있나요?','아니요. 만 18세 이상 본인 인증을 마친 사람만 가입해요.'],['지금 실제로 쓸 수 있나요?','이 홈페이지는 수업 과제용 체험판이에요. 공고와 결제는 예시예요. 정식 운영 전에는 유료직업소개사업 등록 등 법적 절차가 필요해요.'],['개인정보는 어떻게 쓰나요?','체험판은 입력한 내용을 서버로 보내지 않아요. 정식 서비스는 필요한 정보만 받는 것을 원칙으로 해요.']];
+PAGES['faq']=()=>`<div class="eyebrow">FAQ</div><h1>자주 묻는 질문</h1><div style="margin-top:20px">${FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div><div class="btns"><a class="btn" href="#contact">그래도 궁금하다면 문의하기</a></div>`;
+PAGES['contact']=()=>`<div class="eyebrow">문의</div><h1>무엇이든 물어보세요</h1><div class="two"><form class="card" id="cf"><label for="cn">이름</label><input id="cn" required autocomplete="name"><label for="cc">답변 받을 연락처</label><input id="cc" required inputmode="tel" autocomplete="tel"><label for="ct">문의 종류</label><select id="ct"><option>사장님 문의</option><option>알바생 문의</option><option>제휴·기타</option></select><label for="cm">내용</label><textarea id="cm" rows="5" required></textarea><div class="btns"><button class="btn" type="submit">문의 보내기</button></div><p class="mini" id="cok" role="status"></p></form><div class="card soft"><h3>체험판 안내</h3><p>이 홈페이지는 수업용 체험판이라 문의 내용은 서버로 전송되지 않고, 이 기기 화면에서만 접수 완료로 표시돼요.</p><p>많이 묻는 내용은 <a href="#faq" style="color:var(--od);font-weight:800">자주 묻는 질문</a>에서 먼저 확인해 보세요.</p></div></div>`;
+let PN=4,PM='card';
+PAGES['pay']=()=>{const tot=PN*3000;return `<div class="eyebrow">결제</div><h1>이번 달 바통 요금 결제</h1><div class="banner">체험용 결제예요. 실제로 돈이 빠져나가지 않고 카드·계좌 정보도 받지 않아요.</div>
+<div class="two"><div><div class="card"><h3>청구 내역</h3><label for="pn">이번 달 완료된 대타 건수</label><input id="pn" type="number" min="1" max="100" value="${PN}" inputmode="numeric"><div class="pay-row"><span>건당 요금</span><b>3,000원</b></div><div class="pay-row"><span>건수</span><b id="pc">${PN}건</b></div><div class="pay-row"><span>결제 금액</span><b class="big" style="font-size:36px" id="pt">${won(tot)}</b></div></div></div>
+<div><div class="card"><h3>결제 수단</h3><div id="pm">${[['card','신용·체크카드'],['bank','계좌이체'],['easy','간편결제']].map(m=>`<label class="radio ${PM===m[0]?'on':''}" style="margin-top:0"><input type="radio" name="pm" value="${m[0]}" ${PM===m[0]?'checked':''}>${m[1]}</label>`).join('')}</div><label class="radio" style="margin-top:6px"><input type="checkbox" id="agree">결제 내용과 이용 약관(체험용)에 동의해요</label><div class="btns"><button class="btn" id="dopay" disabled>${won(tot)} 결제하기</button></div><p class="mini" id="pmsg" role="status">약관에 동의하면 결제 버튼이 켜져요.</p><p class="mini">정식 서비스에서는 이 단계에서 결제 대행사(PG)의 결제창이 열려요.</p></div></div></div>`};
+PAGES['pay-done']=()=>{let r={};try{r=JSON.parse(LS('baton-last-pay')||'{}')}catch(e){}if(!r.no)return `<h1>결제 내역이 없어요</h1><a class="btn" href="#pay">결제 페이지로</a>`;const nm={card:'신용·체크카드',bank:'계좌이체',easy:'간편결제'}[r.m]||r.m;return `<div class="receipt"><div class="stamp">🎉</div><h1 style="text-align:center">결제 체험이 끝났어요</h1><div class="card"><div class="pay-row"><span>주문번호</span><b>${r.no}</b></div><div class="pay-row"><span>결제 수단</span><b>${nm}</b></div><div class="pay-row"><span>대타 건수</span><b>${r.n}건</b></div><div class="pay-row"><span>결제 금액</span><b>${won(r.n*3000)}</b></div><div class="pay-row"><span>일시</span><b>${r.at}</b></div></div><p class="mini" style="text-align:center;margin-top:10px">체험용이라 실제 결제는 일어나지 않았어요.</p><div class="btns" style="justify-content:center"><a class="btn" href="#home">홈으로</a><a class="btn ghost" href="#jobs">공고 보기</a></div></div>`};
+function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+const MEM={};
+const _LS=LS;
+function route(){const k0=((location.hash||'').slice(1))||'home';let html,key=k0,m;
+ if((m=k0.match(/^jobs-(\d+)$/))){html=jobDetail(m[1]);key='jobs'}
+ else if((m=k0.match(/^crew-(\d+)$/))){html=crewDetail(m[1]);key='crew'}
+ else if(PAGES[k0]){html=PAGES[k0]();key=({'pay-done':'pay',law:'safety',world:'crew',faq:'contact'})[k0]||k0}
+ else{html=PAGES['home']();key='home'}
+ $('#app').innerHTML=html;
+ $('#nav').innerHTML=MENU.map(m=>`<a href="#${m[0]}" class="${m[0]===key?'on':''}" ${m[0]===key?'aria-current="page"':''}>${m[1]}</a>`).join('');
+ $('#paybtn').classList.toggle('on',key==='pay');
+ const cur=MENU.find(m=>m[0]===key);document.title=(cur&&key!=='home'?cur[1]+' · ':'')+'바통';
+ window.scrollTo(0,0);bind(k0);
+ const nv=$('#nav'),on=nv.querySelector('a.on');if(on){nv.scrollLeft=Math.max(0,on.offsetLeft-(nv.clientWidth-on.offsetWidth)/2)}}
+function bind(path){
+ const a=$('#n');if(a){const f=()=>{const n=Math.max(0,Math.min(100,+a.value||0));$('#tot').textContent=won(n*3000);PN=Math.max(1,n)};a.oninput=f}
+ const w=$('#w');if(w){w.oninput=()=>{$('#est').textContent=won(Math.max(0,+w.value||0)*3)}}
+ const pw=$('#pw');if(pw){pw.oninput=()=>{const x=(+pw.value||0)*3;$('#p1').textContent=won(x);$('#p2').textContent=won(Math.round(x*.3));const r=x?3000/x*100:0;const e=$('#p3');e.textContent=r.toFixed(1)+'% '+(r<=30?'(상한 이내)':'(상한 초과)');e.className=r<=30?'ok':''}}
+ document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{FILTER=b.dataset.cat;route()});
+ const ac=$('#acc');if(ac)ac.onclick=()=>{const k='baton-acc-'+ac.dataset.id;LS(k,LS(k)==='1'?null:'1');const y=scrollY;route();scrollTo(0,y)};
+ const cf=$('#cf');if(cf)cf.onsubmit=e=>{e.preventDefault();$('#cok').textContent='접수됐어요(체험용). 실제로 전송되지는 않았어요.';cf.reset()};
+ const pn=$('#pn');if(pn){const upd=()=>{PN=Math.max(1,Math.min(100,+pn.value||1));$('#pc').textContent=PN+'건';$('#pt').textContent=won(PN*3000);$('#dopay').textContent=won(PN*3000)+' 결제하기'};pn.oninput=upd;
+  document.querySelectorAll('input[name=pm]').forEach(r=>r.onchange=()=>{PM=r.value;document.querySelectorAll('#pm .radio').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked))});
+  const ag=$('#agree'),bt=$('#dopay');ag.onchange=()=>{bt.disabled=!ag.checked;$('#pmsg').textContent=ag.checked?'결제 버튼을 눌러 주세요.':'약관에 동의하면 결제 버튼이 켜져요.'};
+  bt.onclick=()=>{bt.disabled=true;$('#pmsg').textContent='결제 처리 중이에요…';setTimeout(()=>{const d=new Date();const no='BT'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);LS('baton-last-pay',JSON.stringify({no,n:PN,m:PM,at:d.toLocaleString('ko-KR')}));location.hash='#pay-done'},1200)}}
+}
+window.addEventListener('hashchange',route);
+document.getElementById('logomark').innerHTML=CH[1];
+route();
+</script></body></html>
